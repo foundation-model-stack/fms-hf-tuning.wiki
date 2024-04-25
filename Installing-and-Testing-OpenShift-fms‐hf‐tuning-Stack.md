@@ -1,6 +1,6 @@
 # Installing and Testing OpenShift fms-hf-tuning Stack
 
-## 0. Prerequisistes
+## 0. Prerequisites
 0.1 OpenShift
 
 0.2 Logged onto the OS UI
@@ -54,7 +54,7 @@ spec:
   source: redhat-operators
   sourceNamespace: openshift-marketplace
   startingCSV: servicemeshoperator.v2.5.0
-        EOF
+EOF
 ```
 And then check it with:
 ```
