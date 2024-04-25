@@ -172,12 +172,12 @@ odh-dashboard-5969fd7b5b-xd7qj               2/2     Running   0          4h51m
 
 Note, if you're having pull issues from docker.io, you can change your deployment to pull from quay.io instead with this:
 ```
-oc set image deployment training-operator training-operator=quay.io/jbusche/training-operator:v1-855e096 -n opendatahub
+oc set image deployment kubeflow-training-operator training-operator=quay.io/jbusche/training-operator:v1-855e096 -n opendatahub
 ```
 
 Note: the initContainer pulls from docker.io/alpine:3.10 automatically, which causes trouble on some clusters that are ratelimited to Docker.io. To get around this, you can run the following command to patch the training-operator to use a different repo for the initContainer:
 ```
-oc patch deployment training-operator -n opendatahub --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["/manager",  "--pytorch-init-container-image=quay.io/jbusche/alpine:3.10"]}]'
+oc patch deployment kubeflow-training-operator -n opendatahub --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["/manager",  "--pytorch-init-container-image=quay.io/jbusche/alpine:3.10"]}]'
 ```
 
 ## Testing
