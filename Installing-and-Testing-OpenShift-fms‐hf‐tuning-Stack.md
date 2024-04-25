@@ -87,6 +87,7 @@ oc get pods -n openshift-operators
 ```
 cat << EOF | oc apply -f -
 kind: DSCInitialization
+apiVersion: dscinitialization.opendatahub.io/v1
 metadata:
   name: default-dsci
 spec:
