@@ -321,11 +321,11 @@ EOF
 ```
 And then in a perfect world, it'll start up a pytorchjob and run to completion:
 ```
-watch oc get pytorchjobs,pods
+watch oc get pytorchjobs,pods -n default
 ```
 and it'll look like this:
 ```
-Every 2.0s: oc get pytorchjobs,pods                                                           api.ted414.cp.fyre.ibm.com: Wed Apr 24 18:34:49 2024
+Every 2.0s: oc get pytorchjobs,pods -n default                                api.ted414.cp.fyre.ibm.com: Wed Apr 24 18:34:49 2024
 
 NAME                                   STATE	   AGE
 pytorchjob.kubeflow.org/ted-kfto-sft   Succeeded   58m
@@ -333,6 +333,79 @@ pytorchjob.kubeflow.org/ted-kfto-sft   Succeeded   58m
 NAME                        READY   STATUS	RESTARTS   AGE
 pod/ted-kfto-sft-master-0   0/1     Completed   0          58m
 ```
+
+## Cleanup
+Cleanup of your pytorchjob and cm:
+```
+oc delete pytorchjob ted-kfto-sft  -n default
+oc delete cm my-config -n default
+```
+
+Cleanup of your Kueue resouces, if you want that:
+```
+cat <<EOF | kubectl delete -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "cpu-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cq-small"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory"]
+    flavors:
+    - name: "cpu-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 5
+      - name: "memory"
+        nominalQuota: 20Gi
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: lq-trainer
+  namespace: default
+spec:
+  clusterQueue: cq-small
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p1
+value: 30000
+description: "high priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p2
+value: 10000
+description: "low priority"
+EOF
+```
+
+Cleanup of dsc items (if you want that)
+```
+oc delete dsc default-dsc
+```
+Cleanup of DSCI (if you want that)
+```
+oc delete dsci default-dsci
+```
+
+Cleanup of ODH operators (if you want that)
+```
+oc delete sub authorino-operator opendatahub-operator servicemeshoperator -n openshift-operators
+oc delete csv authorino-operator.v0.11.1 opendatahub-operator.v2.11.0 servicemeshoperator.v2.5.1 
+```
+
+
+
 
 
 
