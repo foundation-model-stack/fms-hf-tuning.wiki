@@ -183,7 +183,7 @@ oc patch deployment kubeflow-training-operator -n opendatahub --type='json' -p='
 ## Now configure your Kueue minimum requirements:
 ```
 cat <<EOF | kubectl apply -f -
-piVersion: kueue.x-k8s.io/v1beta1
+apiVersion: kueue.x-k8s.io/v1beta1
 kind: ResourceFlavor
 metadata:
   name: "cpu-flavor"
