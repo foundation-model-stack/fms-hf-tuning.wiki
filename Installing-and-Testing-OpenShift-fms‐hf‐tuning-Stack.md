@@ -11,13 +11,14 @@
 # Installing and Testing OpenShift fms-hf-tuning Stack
 
 ## 0. Prerequisites
-0.1 OpenShift
+0.1 OpenShift Cluster up and running.  (I've been using OpenShift 4.14.17)
 
-0.2 Logged onto the OS UI
+0.2 Logged onto the OpenShift UI.  Note, I install everything from the command line, but I need the UI to get the "Copy login command" to get the `oc login` token.
 
-0.3 Also logged into the terminal with oc login
-
-0.4 Have an opendatahub namespace created:
+0.3 Also logged into the terminal with `oc login`:  For example:
+```
+oc login --token=sha256~OgYOYAA0ONu.... --server=https://api.jim414.cp.fyre.ibm.com:6443
+```
 
 ### 1. Install ODH with Fast Channel 
 Using your terminal where you're logged in with oc login, issue this command:
