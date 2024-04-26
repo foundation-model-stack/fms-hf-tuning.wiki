@@ -1,13 +1,12 @@
 # Table of Contents
-* [Prerequisistes](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#0-prerequisistes)
-* [Install ODH with Fast Channel](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#1-install-odh-with-fast-channel)
-
-* [Install the DSCI prerequisite Operators](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#2-deploy-the-datasciencecluster-with)
-* [Install DSCI](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#3-install-a-stable-release-of-kubeflow-training)
-* [Install DSC](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
-* [Configure your Kueue minimum requirements](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
-* [Testing](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
-* [Cleanup](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
+* [Prerequisites]()
+* [Install ODH with Fast Channel]()
+* [Install the DSCI prerequisite Operators]()
+* [Install DSCI]()
+* [Install DSC]()
+* [Configure your Kueue minimum requirements]()
+* [Testing]()
+* [Cleanup]()
 
 # Installing and Testing OpenShift fms-hf-tuning Stack
 
