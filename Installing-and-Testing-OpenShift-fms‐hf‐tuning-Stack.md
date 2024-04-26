@@ -1,3 +1,14 @@
+# Table of Contents
+* [Prerequisistes](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#0-prerequisistes)
+* [Install ODH with Fast Channel](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#1-install-odh-with-fast-channel)
+
+* [Install the DSCI prerequisite Operators](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#2-deploy-the-datasciencecluster-with)
+* [Install DSCI](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#3-install-a-stable-release-of-kubeflow-training)
+* [Install DSC](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
+* [Configure your Kueue minimum requirements](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
+* [Testing](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
+* [Cleanup](https://github.com/project-codeflare/codeflare-operator/wiki/Installing-KubeFlow-Training-with-CodeFlare-SDK#4-access-the-spawner-page-by-going-to-your-open-data-hub-dashboard--itll-be-in-the-format-of)
+
 # Installing and Testing OpenShift fms-hf-tuning Stack
 
 ## 0. Prerequisites
@@ -180,7 +191,7 @@ Note: the initContainer pulls from docker.io/alpine:3.10 automatically, which ca
 oc patch deployment kubeflow-training-operator -n opendatahub --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["/manager",  "--pytorch-init-container-image=quay.io/jbusche/alpine:3.10"]}]'
 ```
 
-## Now configure your Kueue minimum requirements:
+## 5. Configure your Kueue minimum requirements:
 ```
 cat <<EOF | kubectl apply -f -
 apiVersion: kueue.x-k8s.io/v1beta1
@@ -228,7 +239,7 @@ description: "low priority"
 EOF
 ```
 
-## Testing
+## 6. Testing
 I've been using Ted's script, changing the image tag depending on the fms-hf-tuning image that we want to use.
 ```
 cat <<EOF | kubectl apply -f -
@@ -334,7 +345,7 @@ NAME                        READY   STATUS	RESTARTS   AGE
 pod/ted-kfto-sft-master-0   0/1     Completed   0          58m
 ```
 
-## Cleanup
+# Cleanup
 Cleanup of your pytorchjob and cm:
 ```
 oc delete pytorchjob ted-kfto-sft  -n default
