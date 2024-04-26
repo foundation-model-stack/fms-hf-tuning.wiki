@@ -1,12 +1,12 @@
 # Table of Contents
-* [Prerequisites]()
-* [Install ODH with Fast Channel]()
-* [Install the DSCI prerequisite Operators]()
-* [Install DSCI]()
-* [Install DSC]()
-* [Configure your Kueue minimum requirements]()
-* [Testing]()
-* [Cleanup]()
+* [Prerequisites](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#0-prerequisites)
+* [Install ODH with Fast Channel](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#1-install-odh-with-fast-channel)
+* [Install the DSCI prerequisite Operators](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#1-install-odh-with-fast-channel)
+* [Install DSCI](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#3-install-dsci)
+* [Install DSC](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#4-install-the-dsc)
+* [Configure your Kueue minimum requirements](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#5-configure-your-kueue-minimum-requirements)
+* [Testing](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#6-testing)
+* [Cleanup](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#cleanup)
 
 # Installing and Testing OpenShift fms-hf-tuning Stack
 
