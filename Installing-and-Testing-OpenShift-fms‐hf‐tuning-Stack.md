@@ -236,6 +236,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: my-config
+  namespace: default
 data:
   config.json: |
     {
@@ -281,6 +282,7 @@ apiVersion: "kubeflow.org/v1"
 kind: PyTorchJob
 metadata:
   name: ted-kfto-sft
+  namespace: default
   labels:
     kueue.x-k8s.io/queue-name: lq-trainer
 spec:
