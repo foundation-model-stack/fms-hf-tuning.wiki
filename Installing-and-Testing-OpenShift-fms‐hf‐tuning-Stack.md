@@ -180,6 +180,54 @@ Note: the initContainer pulls from docker.io/alpine:3.10 automatically, which ca
 oc patch deployment kubeflow-training-operator -n opendatahub --type='json' -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["/manager",  "--pytorch-init-container-image=quay.io/jbusche/alpine:3.10"]}]'
 ```
 
+## Now configure your Kueue minimum requirements:
+```
+cat <<EOF | kubectl apply -f -
+piVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "cpu-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cq-small"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory"]
+    flavors:
+    - name: "cpu-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 5
+      - name: "memory"
+        nominalQuota: 20Gi
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: lq-trainer
+  namespace: default
+spec:
+  clusterQueue: cq-small
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p1
+value: 30000
+description: "high priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p2
+value: 10000
+description: "low priority"
+EOF
+
+
 ## Testing
 I've been using Ted's script, changing the image tag depending on the fms-hf-tuning image that we want to use.
 ```
