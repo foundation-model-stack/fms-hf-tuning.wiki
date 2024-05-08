@@ -308,7 +308,8 @@ spec:
               # This is the temp location util image is officially released
               #image: image-registry.openshift-image-registry.svc:5000/opendatahub/fms-hf-tuning:0.0.1rc7
               #image: quay.io/jbusche/fms-hf-tuning:issue758-1
-              image: quay.io/modh/fms-hf-tuning:01b3824c9aba22d9d0695399681e6f0507840e7f
+              #image: quay.io/modh/fms-hf-tuning:01b3824c9aba22d9d0695399681e6f0507840e7f
+              image: quay.io/modh/fms-hf-tuning:a130d1c890501a4fac1d9522f1198b6273ade2d4
               imagePullPolicy: IfNotPresent
               command:
                 - "python"
