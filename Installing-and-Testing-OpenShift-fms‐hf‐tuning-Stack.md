@@ -346,7 +346,7 @@ NAME                        READY   STATUS	RESTARTS   AGE
 pod/ted-kfto-sft-master-0   0/1     Completed   0          58m
 ```
 
-## Manually building and pushing an image to the OpenShift cluster repository.
+# Manually building and pushing an image to the OpenShift cluster repository.
 1.  First you need to be oc logged into the OpenShift cluster.  For example:
 ```
 oc login --token=sha256~eNI_S6ah... --server=https://api.jimfips.cp.fyre.ibm.com:6443
