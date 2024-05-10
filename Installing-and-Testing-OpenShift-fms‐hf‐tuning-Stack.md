@@ -346,6 +346,63 @@ NAME                        READY   STATUS	RESTARTS   AGE
 pod/ted-kfto-sft-master-0   0/1     Completed   0          58m
 ```
 
+## Manually building and pushing an image to the OpenShift cluster repository.
+1.  First you need to be oc logged into the OpenShift cluster.  For example:
+```
+oc login --token=sha256~eNI_S6ah... --server=https://api.jimfips.cp.fyre.ibm.com:6443
+```
+2.  Enable to local repository with this step, then wait a few minutes, you'll know when it's ready when step 3 below succeeds.
+```
+oc patch configs.imageregistry.operator.openshift.io/cluster --patch '{"spec":{"defaultRoute":true}}' --type=merge
+```
+3. Using podman, login to your local OpenShift repository:
+```
+podman login -u kubeadmin -p $(oc whoami -t) $(oc registry info) --tls-verify=false
+```
+4. Build a new sft-hf-trainer image from main and or your branch using these steps.
+
+4.1 Download the repo from main:
+```
+git clone https://github.com/jbusche/fms-hf-tuning.git
+cd fms-hf-tuning
+```
+4.2 Alternatively, you could download from your repo and use your PR branch like this:
+```
+git clone https://github.com/jbusche/fms-hf-tuning.git -b jb-828-python-cves
+cd fms-hf-tuning
+```
+4.3 Build the image locally, naming it as you'd like (I used today's date):
+```
+docker build --progress=plain -t fms-hf-tuning:jim-0509-fixed . -f build/Dockerfile
+```
+5. Podman login (if you haven't already), tag and push the image to your local registry:
+```
+podman login -u kubeadmin -p $(oc whoami -t) $(oc registry info) --tls-verify=false
+podman tag localhost/fms-hf-tuning:jim-0509-fixed  $(oc registry info)/opendatahub/fms-hf-tuning:jim-0509-fixed
+podman push  --tls-verify=false $(oc registry info)/opendatahub/fms-hf-tuning:jim-0509-fixed
+```
+6.  Run the test step from https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#6-testing only substitute in your image name.  For example:
+```
+Change:
+image: quay.io/modh/fms-hf-tuning:a130d1c890501a4fac1d9522f1198b6273ade2d4
+to
+image: image-registry.openshift-image-registry.svc:5000/opendatahub/fms-hf-tuning:jim-0509-fixed
+```
+7. And then in a perfect world, it'll start up a pytorchjob and run to completion:
+```
+watch oc get pytorchjobs,pods -n default
+```
+and it'll look like this:
+```
+Every 2.0s: oc get pytorchjobs,pods -n default                                api.ted414.cp.fyre.ibm.com: Wed Apr 24 18:34:49 2024
+
+NAME                                   STATE	   AGE
+pytorchjob.kubeflow.org/ted-kfto-sft   Succeeded   58m
+
+NAME                        READY   STATUS	RESTARTS   AGE
+pod/ted-kfto-sft-master-0   0/1     Completed   0          58m
+```
+
 # Cleanup
 Cleanup of your pytorchjob and cm:
 ```
