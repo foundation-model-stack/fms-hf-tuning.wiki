@@ -6,6 +6,8 @@
 * [Install DSC](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#4-install-the-dsc)
 * [Configure your Kueue minimum requirements](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#5-configure-your-kueue-minimum-requirements)
 * [Testing](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#6-testing)
+* [Manually building and pushing an sft image to the OpenShift cluster repository](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#manually-building-and-pushing-an-image-to-the-openshift-cluster-repository)
+
 * [Cleanup](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#cleanup)
 
 # Installing and Testing OpenShift fms-hf-tuning Stack
