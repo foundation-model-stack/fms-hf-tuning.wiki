@@ -16,6 +16,10 @@ Step 4. If it's a release candidate, maybe select the "Set as pre-release" butto
 
 Step 5. Click on Publish release
 
+Step 6. Check the github actions to make sure it works
+
+It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
+
 ## Using the release:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
@@ -24,9 +28,4 @@ for example:
 ```
 git clone --branch v0.0.2rc1 https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
-
-
-Step 6. Check the github actions to make sure it works
-
-It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
