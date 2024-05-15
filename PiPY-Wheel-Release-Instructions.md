@@ -18,7 +18,7 @@
 
 2.3 For the other items:
 ```
-For release title, I'm using: fms-hf-tuning v0.1.0rc1
+For release title, I'm using: v0.1.0rc1
 For Target - Change it from main to release  
 Click on "Generate Release notes"
 Click on "Set as the latest release"
