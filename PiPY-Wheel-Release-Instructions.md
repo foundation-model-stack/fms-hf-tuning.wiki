@@ -14,7 +14,7 @@
 ### Step 2. Create a release:
 2.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
 
-2.2 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0` or v0.1.0rc1` and press "create tag on publish"
+2.2 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0` or `v0.1.0rc1` and press "create tag on publish"
 
 2.3 For the other items:
 ```
