@@ -31,7 +31,8 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
-## Using the release:
+# Using the release:
+1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
@@ -39,4 +40,18 @@ for example:
 ```
 git clone --branch v0.1.0rc1 https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
+
+2.  See if you can install the new pypi file:
+```
+python -m venv .env
+source .env/bin/activate
+pip install --upgrade pip
+pip install fms-hf-tuning
+```
+and it should return the right version
+```
+pip list |grep fms
+fms-hf-tuning            0.1.0rc1
+```
+
 
