@@ -1,3 +1,14 @@
+## goals
+
+Every 2 weeks we can run pypi release
+
+Ability to test changes before push to main and before release
+- prerelease candidate and then test?
+- or do we test straight from main branch?
+
+Release branch that is stable and tested that RH pulls from
+- ensure that this is using the release wheel with semver tag --> all using same commit
+
 ## Creating a new wheel release:
 
 ### Pre-reqs:
