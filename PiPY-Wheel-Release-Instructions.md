@@ -1,6 +1,9 @@
 # Table of Contents
-* [Goals](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#0-prerequisites)
-* [Creating a new wheel pre-release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#1-install-odh-with-fast-channel)
+* [Goals](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#goals)
+* [Creating a new wheel pre-release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#creating-a-new-wheel-pre-release)
+* [Create the Ready for Red Hat release]()
+* [Using the release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-using-the-release)
+* [Manual testing using GPUs on DevStg]()
 
 # Goals
 
@@ -46,7 +49,7 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
-## Step 3. Create the final release when it the IBM testing is complete and we're ready to go:
+## Step 3. Create the Ready for Red Hat release when it the IBM testing is complete and we're ready to go:
 
 3.1 Go to the release branch here: https://github.com/foundation-model-stack/fms-hf-tuning/fms-hf-tuning/tree/release
 
@@ -93,5 +96,8 @@ and it should return the right version
 pip list |grep fms
 fms-hf-tuning            0.1.0rc1
 ```
+
+# Step 6. Manual testing using GPUs on DevStg
+
 
 
