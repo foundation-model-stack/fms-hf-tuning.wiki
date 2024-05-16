@@ -1,6 +1,6 @@
 # Table of Contents
-* [Prerequisites](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#0-prerequisites)
-* [Install ODH with Fast Channel](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#1-install-odh-with-fast-channel)
+* [Goals](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#0-prerequisites)
+* [Creating a new wheel pre-release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#1-install-odh-with-fast-channel)
 
 # Goals
 
@@ -14,7 +14,7 @@ Then we create a release without the `rc#` convention.
 Release branch that is stable and tested that RH pulls from
 - ensure that this is using the release wheel with semver tag --> all using same commit
 
-## Creating a new wheel release:
+## Creating a new wheel pre-release:
 
 ### Pre-reqs:
 0.1 Need to be an admin in https://github.com/foundation-model-stack/fms-hf-tuning
