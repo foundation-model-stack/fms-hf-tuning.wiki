@@ -37,17 +37,22 @@ Click on "Set as pre-release" button.
 ```
 1.4 Click on Publish release
 
-2.  When it the IBM testing is complete and we're ready to go with the real release:
+### Step 2. Check the github actions to make sure it runs to completion
+https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
-2.1 https://github.com/foundation-model-stack/fms-hf-tuning/fms-hf-tuning/tree/release
+It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
-2.2 Click on "Sync fork"  (Make sure it's coming from the above release candiate tag, for example: `v0.1.0rc1`
+## Step 3. Create the final release when it the IBM testing is complete and we're ready to go:
 
-2.3 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
+3.1 https://github.com/foundation-model-stack/fms-hf-tuning/fms-hf-tuning/tree/release
 
-2.4 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0` and press "create tag on publish"
+3.2 Click on "Sync fork"  (Make sure it's coming from the above release candiate tag, for example: `v0.1.0rc1`
 
-2.5 For the other items:
+3.3 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
+
+3.4 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0` and press "create tag on publish"
+
+3.5 For the other items:
 ```
 For release title, I'm using: v0.1.0
 For Target - Change it from main to release  
@@ -55,15 +60,15 @@ Click on "Generate Release notes"
 Click on "Set as the latest release"
 Click on "Publish release"
 ```
-2.6 Click on Publish release
+3.6 Click on Publish release
 
-### Step 3. Check the github actions to make sure it runs to completion
+### Step 4. Check the github actions to make sure it runs to completion
 https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
-# Step 4. Using the release:
-4.1.  See that you can clone the new tag:
+# Step 5. Using the release:
+5.1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
@@ -72,7 +77,7 @@ for example:
 git clone --branch v0.1.0rc1 https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
 
-4.2.  See if you can install the new pypi file:
+5.2.  See if you can install the new pypi file:
 ```
 python -m venv .env
 source .env/bin/activate
