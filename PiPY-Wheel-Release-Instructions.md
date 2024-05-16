@@ -2,7 +2,7 @@
 * [Goals](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#goals)
 * [Creating a new wheel pre-release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#creating-a-new-wheel-pre-release)
 * [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-create-the-ready-for-red-hat-release-when-it-the-ibm-testing-is-complete-and-were-ready-to-go)
-* [Using the release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-using-the-release)
+* [Initial verifying of the release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-using-the-release)
 * [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-manual-testing-using-gpus-on-devstg)
 
 # Goals
@@ -74,7 +74,7 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
-# Step 5. Using the release:
+# Step 5. Initial verifying of the release:
 5.1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
