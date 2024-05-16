@@ -17,19 +17,14 @@ Then we create a release without the `rc#` convention.
 Release branch that is stable and tested that RH pulls from
 - ensure that this is using the release wheel with semver tag --> all using same commit
 
-## Creating a new wheel pre-release:
+# Creating a new wheel pre-release:
 
-### Pre-reqs:
+## Pre-reqs:
 0.1 Need to be an admin in https://github.com/foundation-model-stack/fms-hf-tuning
 
 0.2 Need to know what the next release will be... can check https://pypi.org/project/fms-hf-tuning/#history
 
-## Creating a new release
-
-Step 1. From main, create a pre-release candidate
-
-
-### Step 1.  Create a pre-release candidate from main
+## Step 1.  Create a pre-release candidate from main
 1.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
 
 1.2 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0rc1` and press "create tag on publish"
@@ -44,7 +39,7 @@ Click on "Set as pre-release" button.
 ```
 1.4 Click on Publish release
 
-### Step 2. Check the github actions to make sure it runs to completion
+## Step 2. Check the github actions to make sure it runs to completion
 https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
@@ -69,7 +64,7 @@ Click on "Publish release"
 ```
 3.6 Click on Publish release
 
-### Step 4. Check the github actions to make sure it runs to completion
+## Step 4. Check the github actions to make sure it runs to completion
 https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
