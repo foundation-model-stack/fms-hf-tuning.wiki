@@ -1,4 +1,8 @@
-## goals
+# Table of Contents
+* [Prerequisites](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#0-prerequisites)
+* [Install ODH with Fast Channel](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#1-install-odh-with-fast-channel)
+
+# Goals
 
 Every 2 weeks we can create a fms-hf-tuning pypi release:
 
