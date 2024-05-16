@@ -44,7 +44,7 @@ It should show up as available as a release on pypi here: https://pypi.org/proje
 
 ## Step 3. Create the final release when it the IBM testing is complete and we're ready to go:
 
-3.1 https://github.com/foundation-model-stack/fms-hf-tuning/fms-hf-tuning/tree/release
+3.1 Go to the release branch here: https://github.com/foundation-model-stack/fms-hf-tuning/fms-hf-tuning/tree/release
 
 3.2 Click on "Sync fork"  (Make sure it's coming from the above release candiate tag, for example: `v0.1.0rc1`
 
