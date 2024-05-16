@@ -1,9 +1,9 @@
 # Table of Contents
 * [Goals](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#goals)
 * [Creating a new wheel pre-release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#creating-a-new-wheel-pre-release)
-* [Create the Ready for Red Hat release]()
+* [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-create-the-ready-for-red-hat-release-when-it-the-ibm-testing-is-complete-and-were-ready-to-go)
 * [Using the release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-using-the-release)
-* [Manual testing using GPUs on DevStg]()
+* [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-manual-testing-using-gpus-on-devstg)
 
 # Goals
 
