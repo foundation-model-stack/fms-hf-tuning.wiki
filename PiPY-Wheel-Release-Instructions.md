@@ -27,11 +27,11 @@ Release branch that is stable and tested that RH pulls from
 ## Step 1.  Create a pre-release candidate from main
 1.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
 
-1.2 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0rc1` and press "create tag on publish"
+1.2 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0-rc.1` and press "create tag on publish"
 
 1.3 For the other items:
 ```
-For release title, I'm using: v0.1.0rc1
+For release title, I'm using: v0.1.0-rc.1
 For Target - Leave it at main
 Click on "Generate Release notes"
 Don't Click on "Set as the latest release"
@@ -48,7 +48,7 @@ It should show up as available as a release on pypi here: https://pypi.org/proje
 
 3.1 Go to the release branch here: https://github.com/foundation-model-stack/fms-hf-tuning/fms-hf-tuning/tree/release
 
-3.2 Click on "Sync fork"  (Make sure it's coming from the above release candiate tag, for example: `v0.1.0rc1`
+3.2 Click on "Sync fork"  (Make sure it's coming from the above release candidate tag, for example: `v0.1.0-rc.1`
 
 3.3 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
 
