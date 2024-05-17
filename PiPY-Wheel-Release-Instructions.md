@@ -1,7 +1,7 @@
 # Table of Contents
 * [Goals](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#goals)
 * [Creating a new wheel pre-release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#creating-a-new-wheel-pre-release)
-* [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-create-the-ready-for-red-hat-release-when-it-the-ibm-testing-is-complete-and-were-ready-to-go)
+* [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-create-the-ready-for-red-hat-release-when-the-ibm-testing-is-complete-and-were-ready-to-go)
 * [Initial verifying of the release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-initial-verifying-of-the-release)
 * [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-manual-testing-using-gpus-on-devstg)
 
@@ -44,7 +44,7 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
-## Step 3. Create the Ready for Red Hat release when it the IBM testing is complete and we're ready to go:
+## Step 3. Create the Ready for Red Hat release when the IBM testing is complete and we're ready to go:
 
 3.1 Go to the release branch here: https://github.com/foundation-model-stack/fms-hf-tuning/fms-hf-tuning/tree/release
 
