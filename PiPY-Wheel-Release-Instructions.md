@@ -59,8 +59,7 @@ It should show up as available as a release on pypi here: https://pypi.org/proje
 For release title, I'm using: v0.1.0
 For Target - Change it from main to release  
 Click on "Generate Release notes"
-Click on "Set as the latest release"
-Click on "Publish release"
+Click on "Set as the latest release"  (If that option is there...)
 ```
 3.6 Click on Publish release
 
