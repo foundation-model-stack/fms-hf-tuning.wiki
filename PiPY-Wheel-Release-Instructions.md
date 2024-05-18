@@ -75,7 +75,7 @@ git clone --branch <tag or release name> https://github.com/foundation-model-sta
 ```
 for example:
 ```
-git clone --branch v0.1.0rc1 https://github.com/foundation-model-stack/fms-hf-tuning.git
+git clone --branch v0.1.0-rc.1 https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
 
 5.2.  See if you can install the new pypi file:
@@ -88,7 +88,7 @@ pip install fms-hf-tuning
 and it should return the right version
 ```
 pip list |grep fms
-fms-hf-tuning            0.1.0rc1
+fms-hf-tuning            v0.1.0-rc.1
 ```
 
 # Step 6. Manual testing using GPUs on DevStg
