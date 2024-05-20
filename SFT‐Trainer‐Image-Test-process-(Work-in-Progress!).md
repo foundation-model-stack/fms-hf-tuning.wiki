@@ -36,7 +36,7 @@ git push --set-upstream origin jb-test-v0.1.0-rc.1
 
 https://v3.travis.ibm.com/github/ai-foundation/sft-trainer-image/branches
 
-I can see my jb-test-v0.1.0-rc.1 completed with the following image name/location:
+1.7 When it finishes, I can see my jb-test-v0.1.0-rc.1 completed with the following image name/location:
 ```
 docker-na-private.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
 ```
@@ -44,7 +44,8 @@ This actually maps to: (switch private to public!)
 ```
 docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
 ```
-## 2. Run a test
+
+## 2. Login to your cluster:
 2.1 From your laptop, oc login to the server.  I hit the url: https://console-openshift-console.apps.fmaas-devstage-backend.fmaas.res.ibm.com/
 - Login with your w3 IBM ID
 - Enter your password
@@ -62,4 +63,99 @@ You have one project on this server: "fmaas-kubeflow-trainer"
 
 Using project "fmaas-kubeflow-trainer".
 ```
-
+3. Run a quick Twitter test:
+3.1 export your image name from step 1.7 above, like this:
+```
+export IMAGE=docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+```
+3.2 And then run the following command:
+```
+cat <<EOF | oc apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jim-config
+data:
+  config.json: |
+    {
+        "accelerate_launch_args": {
+          "num_processes": "2"
+        },
+        "model_name_or_path": "/data/models/LLaMa/models/hf/7B-F",
+        "tokenizer_name_or_path": "/data/models/LLaMa//models/hf/7B-F",
+        "training_data_path": "/data/input/twitter_complaints.json",
+        "output_dir": "/data/output/jim",
+        "num_train_epochs": 5.0,
+        "per_device_train_batch_size": 40,
+        "gradient_accumulation_steps": 4,
+        "learning_rate": 1e-5,
+        "response_template": "\n### Label:",
+        "dataset_text_field": "output",
+        "validation_data_path": "/data/input/twitter_complaints.json",
+        "evaluation_strategy": "epoch",
+        "per_device_eval_batch_size": 4,
+        "use_flash_attn": true
+    }
+---
+apiVersion: kubeflow.org/v1
+kind: PyTorchJob
+metadata:
+  name: jim-test-image-1
+  namespace: fmaas-kubeflow-trainer
+spec:
+  pytorchReplicaSpecs:
+    Master:
+      replicas: 1
+      restartPolicy: Never
+      template:
+        metadata: {}
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                    - NVIDIA-A100-SXM4-80GB
+          containers:
+          - env:
+            - name: SFT_TRAINER_CONFIG_JSON_PATH
+              value: /etc/config/config.json
+            image:  docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+            imagePullPolicy: IfNotPresent
+            name: pytorch
+            resources:
+              limits:
+                memory: 100Gi
+                nvidia.com/gpu: "1"
+            volumeMounts:
+            - mountPath: /data/output
+              name: output
+            - mountPath: /etc/config
+              name: config-volume
+            - mountPath: /data/models
+              name: models
+            - mountPath: /data/input
+              name: input-data
+          imagePullSecrets:
+          - name: artifactory-docker
+          volumes:
+          - name: output
+            persistentVolumeClaim:
+              claimName: cos-ray-output
+          - name: models
+            persistentVolumeClaim:
+              claimName: llama-model-pvc
+          - name: input-data
+            persistentVolumeClaim:
+              claimName: cos-ray-test
+          - configMap:
+              items:
+              - key: config.json
+                path: config.json
+              name: jim-config
+            name: config-volume
+EOF
+```
