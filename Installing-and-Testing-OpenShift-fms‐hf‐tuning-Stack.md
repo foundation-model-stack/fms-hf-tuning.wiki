@@ -40,13 +40,13 @@ spec:
   name: opendatahub-operator
   source: community-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: opendatahub-operator.v2.11.1
+  startingCSV: opendatahub-operator.v2.12.1
 EOF
 ```
 
 You can check it started with:
 ```
-oc get pods -n openshift-operators
+watch oc get pods -n openshift-operators
 ```
 
 ### 2. Install the DSCI prerequisite Operators
@@ -71,7 +71,7 @@ EOF
 ```
 And then check it with:
 ```
-oc get pods -n openshift-operators
+watch oc get pods -n openshift-operators
 ```
 2.2 Install Authorino Operator
 ```
@@ -94,7 +94,7 @@ EOF
 ```
 And then check it with:
 ```
-oc get pods -n openshift-operators
+watch oc get pods -n openshift-operators
 ```
 ### 3. Install DSCI
 ```
@@ -124,7 +124,7 @@ EOF
 ```
 And then check it: (It should go into "Ready" state after about a minute or so)
 ```
-oc get dsci
+watch oc get dsci
 ```
 Also note that you'll see the istio control pane start up as well here:
 ```
@@ -171,7 +171,7 @@ EOF
 ```
 Check that the pods are running:
 ```
-oc get pods -n opendatahub
+watch oc get pods -n opendatahub
 ```
 You should see these pods:
 ```
@@ -311,7 +311,8 @@ spec:
               #image: image-registry.openshift-image-registry.svc:5000/opendatahub/fms-hf-tuning:0.0.1rc7
               #image: quay.io/jbusche/fms-hf-tuning:issue758-1
               #image: quay.io/modh/fms-hf-tuning:01b3824c9aba22d9d0695399681e6f0507840e7f
-              image: quay.io/modh/fms-hf-tuning:a130d1c890501a4fac1d9522f1198b6273ade2d4
+              #image: quay.io/modh/fms-hf-tuning:a130d1c890501a4fac1d9522f1198b6273ade2d4
+              image: quay.io/modh/fms-hf-tuning:bb5fd1d5b5e7e1bc72859588d3cfc9274088f8df
               imagePullPolicy: IfNotPresent
               command:
                 - "python"
