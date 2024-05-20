@@ -45,5 +45,21 @@ This actually maps to: (switch private to public!)
 docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
 ```
 ## 2. Run a test
+2.1 From your laptop, oc login to the server.  I hit the url: https://console-openshift-console.apps.fmaas-devstage-backend.fmaas.res.ibm.com/
+- Login with your w3 IBM ID
+- Enter your password
+- Click the twisty next to your name on the top right, select `Copy login command`
+- Login with w3id again if asked
+- Click on `Display Token`
+- Copy the contents of the oc login command into your laptop to login.  Should end up looking like this:
+```
+oc login --token=<token here> --server=https://api.fmaas-devstage-backend.fmaas.res.ibm.com:6443
+WARNING: Using insecure TLS client config. Setting this option is not supported!
 
+Logged into "https://api.fmaas-devstage-backend.fmaas.res.ibm.com:6443" as "jbusche@us.ibm.com" using the token provided.
+
+You have one project on this server: "fmaas-kubeflow-trainer"
+
+Using project "fmaas-kubeflow-trainer".
+```
 
