@@ -131,7 +131,7 @@ spec:
           - env:
             - name: SFT_TRAINER_CONFIG_JSON_PATH
               value: /etc/config/config.json
-            image:  docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+            image:  $IMAGE
             imagePullPolicy: IfNotPresent
             name: pytorch
             resources:
