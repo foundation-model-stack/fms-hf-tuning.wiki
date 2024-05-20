@@ -63,7 +63,7 @@ You have one project on this server: "fmaas-kubeflow-trainer"
 
 Using project "fmaas-kubeflow-trainer".
 ```
-3. Run a quick Twitter test:
+## 3. Run a quick Twitter test:
 3.1 export your image name from step 1.7 above, like this:
 ```
 export IMAGE=docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
@@ -167,3 +167,14 @@ spec:
             name: config-volume
 EOF
 ```
+## 4. Try the twitter dataset:
+- single twitter fine-tuning
+- multi twitter fine-tuning
+- single twitter lora tuning
+- multi twitter lora tuning
+
+## 5. Try testing with the llama model using llama-13b or 7b model
+- single llama fine-tuning
+- multi llama fine-tuning
+- single llama lora tuning
+- multi llama lora tuning
