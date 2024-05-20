@@ -168,15 +168,15 @@ spec:
 EOF
 ```
 ## 4. Try the twitter dataset:
-- single twitter fine-tuning
-- multi twitter fine-tuning
-- single twitter lora tuning
-- multi twitter lora tuning
+- single GPU twitter fine-tuning
+- multi GPU twitter fine-tuning
+- single GPU twitter lora tuning
+- multi GPU twitter lora tuning
 
 ## 5. Try testing with the llama model using llama-13b or 7b model
-- single llama fine-tuning
-- multi llama fine-tuning
-- single llama lora tuning
-- multi llama lora tuning
+- single GPU llama fine-tuning
+- multi GPU llama fine-tuning
+- single GPU llama LoRA tuning
+- multi GPU llama LoRA tuning
 
 ##  Cleanup
