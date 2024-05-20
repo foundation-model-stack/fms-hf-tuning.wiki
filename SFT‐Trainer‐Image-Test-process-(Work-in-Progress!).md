@@ -68,7 +68,15 @@ Using project "fmaas-kubeflow-trainer".
 ```
 export IMAGE=docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
 ```
-3.2 And then run the following command:
+3.2 I'm going to utilize the already existing `artifactory-docker` but if you wanted or needed to create and use your own secret, do the following:  (replace the name jim with what you would like it to be)
+```
+export ARTIFACTORY_USERNAME=<Your w3id>
+export ARTIFACTORY_API_KEY=<Your Artifactory token>
+
+oc create secret docker-registry artifactory-docker-jim --docker-username=$ARTIFACTORY_USERNAME --docker-password=$ARTIFACTORY_API_KEY --docker-server=docker-na-public.artifactory.swg-devops.com
+```
+
+3.3 And then run the following command:  (Replace the names where I have jim to what you would like them to be.)
 ```
 cat <<EOF | oc apply -f -
 apiVersion: v1
