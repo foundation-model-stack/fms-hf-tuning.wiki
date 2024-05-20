@@ -170,8 +170,8 @@ EOF
 ## 4. Try the twitter dataset:
 - single GPU twitter fine-tuning
 - multi GPU twitter fine-tuning
-- single GPU twitter lora tuning
-- multi GPU twitter lora tuning
+- single GPU twitter LoRA tuning
+- multi GPU twitter LoRA tuning
 
 ## 5. Try testing with the llama model using llama-13b or 7b model
 - single GPU llama fine-tuning
