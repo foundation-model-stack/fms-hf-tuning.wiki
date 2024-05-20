@@ -38,7 +38,11 @@ https://v3.travis.ibm.com/github/ai-foundation/sft-trainer-image/branches
 
 I can see my jb-test-v0.1.0-rc.1 completed with the following image name/location:
 ```
-docker-na-private.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311.jb-test-v0.1.0-rc.1
+docker-na-private.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+```
+This actually maps to: (switch private to public!)
+```
+docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
 ```
 ## 2. Run a test
 
