@@ -189,3 +189,11 @@ EOF
 - multi GPU llama LoRA tuning
 
 ##  Cleanup
+6.1 Cleanup your pytorchjobs you're running, for example:
+```
+oc delete pytorchjob jim-test-image-1
+```
+6.2 Cleanup your configmap:
+```
+oc delete cm jim-config
+```
