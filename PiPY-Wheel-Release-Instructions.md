@@ -90,8 +90,10 @@ and it should return the right version
 pip list |grep fms
 fms-hf-tuning            v0.1.0-rc.1
 ```
+## Step 6. Let people know on the slack channel that the release is ready.  For example:
+https://ibm-research.slack.com/archives/C0698T0FW3S/p1716242505819769
 
-# Step 6. Manual testing using GPUs on DevStg
-
+# Step 7. Manual testing using GPUs on DevStg
+See this wiki:  https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)
 
 
