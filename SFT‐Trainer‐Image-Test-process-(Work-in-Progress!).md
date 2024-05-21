@@ -4,7 +4,7 @@
 0.2 Assumed you or someone else has tagged a release for fms-hf-tuning repo.  For example, I'm using `v0.1.0-rc.1` from here:
 https://github.com/foundation-model-stack/fms-hf-tuning/tags
 
-## 1. First build an Artifactory Image:
+## 1. Build an Artifactory Image:
 1.1 On your laptop, bring down the sft-trainer-image repo:
         git clone https://github.ibm.com/ai-foundation/sft-trainer-image.git
         cd sft-trainer-image 
