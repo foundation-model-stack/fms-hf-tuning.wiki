@@ -361,8 +361,201 @@ spec:
 EOF
 ```
 - single GPU twitter LoRA tuning
+```
+cat <<EOF | oc apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jim-config
+data:
+  config.json: |
+    {
+      "accelerate_launch_args": {
+          "num_processes": 1
+      },
+      "model_name_or_path": "/data/models/LLaMa/models/hf/7B",
+      "tokenizer_name_or_path": "/data/models/LLaMa/models/hf/7B",
+      "training_data_path": "/data/input/twitter_complaints.json",
+      "output_dir": "/data/output/jim/",
+      "num_train_epochs": 10.0,
+      "per_device_train_batch_size": 4,
+      "per_device_eval_batch_size": 4,
+      "gradient_accumulation_steps": 1,
+      "learning_rate": 1e-4,
+      "weight_decay": 0.000001,
+      "lr_scheduler_type": "cosine",
+      "logging_steps": 1.0,
+      "packing": false,
+      "include_tokens_per_second": true,
+      "response_template": "### Label:",
+      "dataset_text_field": "output",
+      "use_flash_attn": false,
+      "peft_method": "lora",
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05
+    }
+---
+apiVersion: kubeflow.org/v1
+kind: PyTorchJob
+metadata:
+  name: jim-test-image-1
+  namespace: fmaas-kubeflow-trainer
+spec:
+  pytorchReplicaSpecs:
+    Master:
+      replicas: 1
+      restartPolicy: Never
+      template:
+        metadata: {}
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                    - NVIDIA-A100-SXM4-80GB
+          containers:
+          - env:
+            - name: SFT_TRAINER_CONFIG_JSON_PATH
+              value: /etc/config/config.json
+            image:  docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+            imagePullPolicy: IfNotPresent
+            name: pytorch
+            resources:
+              limits:
+                memory: 40Gi
+                nvidia.com/gpu: "1"
+            volumeMounts:
+            - mountPath: /data/output
+              name: output
+            - mountPath: /etc/config
+              name: config-volume
+            - mountPath: /data/models
+              name: models
+            - mountPath: /data/input
+              name: input-data
+          imagePullSecrets:
+          - name: artifactory-docker-anh
+          volumes:
+          - name: output
+            persistentVolumeClaim:
+              claimName: cos-ray-output
+          - name: models
+            persistentVolumeClaim:
+              claimName: llama-model-pvc
+          - name: input-data
+            persistentVolumeClaim:
+              claimName: cos-ray-test
+          - configMap:
+              items:
+              - key: config.json
+                path: config.json
+              name: jim-config
+            name: config-volume
+EOF
+```
 - multi GPU twitter LoRA tuning
-
+```
+cat <<EOF | oc apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jim-config
+data:
+  config.json: |
+    {
+      "accelerate_launch_args": {
+          "num_processes": 1
+      },
+      "model_name_or_path": "/data/models/LLaMa/models/hf/7B",
+      "tokenizer_name_or_path": "/data/models/LLaMa/models/hf/7B",
+      "training_data_path": "/data/input/twitter_complaints.json",
+      "output_dir": "/data/output/jim/",
+      "num_train_epochs": 10.0,
+      "per_device_train_batch_size": 4,
+      "per_device_eval_batch_size": 4,
+      "gradient_accumulation_steps": 1,
+      "learning_rate": 1e-4,
+      "weight_decay": 0.000001,
+      "lr_scheduler_type": "cosine",
+      "logging_steps": 1.0,
+      "packing": false,
+      "include_tokens_per_second": true,
+      "response_template": "### Label:",
+      "dataset_text_field": "output",
+      "use_flash_attn": false,
+      "peft_method": "lora",
+      "r": 8,
+      "lora_alpha": 16,
+      "lora_dropout": 0.05
+    }
+---
+apiVersion: kubeflow.org/v1
+kind: PyTorchJob
+metadata:
+  name: jim-test-image-1
+  namespace: fmaas-kubeflow-trainer
+spec:
+  pytorchReplicaSpecs:
+    Master:
+      replicas: 1
+      restartPolicy: Never
+      template:
+        metadata: {}
+        spec:
+          affinity:
+            nodeAffinity:
+              requiredDuringSchedulingIgnoredDuringExecution:
+                nodeSelectorTerms:
+                - matchExpressions:
+                  - key: nvidia.com/gpu.product
+                    operator: In
+                    values:
+                    - NVIDIA-A100-SXM4-80GB
+          containers:
+          - env:
+            - name: SFT_TRAINER_CONFIG_JSON_PATH
+              value: /etc/config/config.json
+            image:  docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+            imagePullPolicy: IfNotPresent
+            name: pytorch
+            resources:
+              limits:
+                memory: 40Gi
+                nvidia.com/gpu: "2"
+            volumeMounts:
+            - mountPath: /data/output
+              name: output
+            - mountPath: /etc/config
+              name: config-volume
+            - mountPath: /data/models
+              name: models
+            - mountPath: /data/input
+              name: input-data
+          imagePullSecrets:
+          - name: artifactory-docker-anh
+          volumes:
+          - name: output
+            persistentVolumeClaim:
+              claimName: cos-ray-output
+          - name: models
+            persistentVolumeClaim:
+              claimName: llama-model-pvc
+          - name: input-data
+            persistentVolumeClaim:
+              claimName: cos-ray-test
+          - configMap:
+              items:
+              - key: config.json
+                path: config.json
+              name: jim-config
+            name: config-volume
+EOF
+```
 ## 5. Try testing with the llama model using llama-13b or 7b model
 - single GPU llama fine-tuning
 - multi GPU llama fine-tuning
