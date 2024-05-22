@@ -480,8 +480,8 @@ data:
         "accelerate_launch_args": {
           "num_processes": "1"
         },
-        "model_name_or_path": "/data/models/LLaMa/models/hf/7B-F",
-        "tokenizer_name_or_path": "/data/models/LLaMa//models/hf/7B-F",
+        "model_name_or_path": "/data/models/LLaMa/models/hf/7B",
+        "tokenizer_name_or_path": "/data/models/LLaMa//models/hf/7B",
         "training_data_path": "/data/input/twitter_complaints.json",
         "output_dir": "/data/output/jim",
         "num_train_epochs": 5.0,
