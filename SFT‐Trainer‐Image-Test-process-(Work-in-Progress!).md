@@ -6,9 +6,9 @@
 * [Try the twitter dataset](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#4-try-the-twitter-dataset)
 * * [single GPU twitter fine-tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#single-gpu-twitter-fine-tuning)
 * * [multi GPU twitter fine-tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#multi-gpu-twitter-fine-tuning)
+* [Try testing with the llama model using llama-13b or 7b model](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#5-try-testing-with-the-llama-model-using-llama-13b-or-7b-model)
 * * [single GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#single-gpu-twitter-lora-tuning)
 * * [multi GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#multi-gpu-twitter-lora-tuning)
-* [Try testing with the llama model using llama-13b or 7b model](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#5-try-testing-with-the-llama-model-using-llama-13b-or-7b-model)
 * [Cleanup](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#cleanup)
 
 ### 0. Pre-reqs:
@@ -366,6 +366,13 @@ spec:
 EOF
 ```
 ### single GPU twitter LoRA tuning
+
+### multi GPU twitter LoRA tuning
+
+## 5. Try testing with the llama model using llama-13b or 7b model
+### single GPU llama fine-tuning
+### multi GPU llama fine-tuning
+### single GPU llama LoRA tuning
 ```
 cat <<EOF | oc apply -f -
 apiVersion: v1
@@ -463,8 +470,8 @@ spec:
             name: config-volume
 EOF
 ```
-### multi GPU twitter LoRA tuning
-```
+
+### multi GPU llama LoRA tuning
 cat <<EOF | oc apply -f -
 apiVersion: v1
 kind: ConfigMap
@@ -561,11 +568,6 @@ spec:
             name: config-volume
 EOF
 ```
-## 5. Try testing with the llama model using llama-13b or 7b model
-- single GPU llama fine-tuning
-- multi GPU llama fine-tuning
-- single GPU llama LoRA tuning
-- multi GPU llama LoRA tuning
 
 ##  Cleanup
 6.1 Cleanup your pytorchjobs you're running, for example:
