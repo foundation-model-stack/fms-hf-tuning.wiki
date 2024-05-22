@@ -4,7 +4,7 @@
 * [Login to your cluster:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#2-login-to-your-cluster)
 * [Run a quick Twitter test](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#3-run-a-quick-twitter-test)
 * [Try the twitter dataset](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#4-try-the-twitter-dataset)
-** [test]()
+* * [test]()
 * [Try testing with the llama model using llama-13b or 7b model](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#5-try-testing-with-the-llama-model-using-llama-13b-or-7b-model)
 * [Cleanup](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#cleanup)
 
@@ -178,7 +178,8 @@ spec:
 EOF
 ```
 ## 4. Try the twitter dataset:
-- single GPU twitter fine-tuning
+
+### single GPU twitter fine-tuning
 ```
 cat <<EOF | oc apply -f -
 apiVersion: v1
@@ -270,7 +271,7 @@ spec:
 EOF
 ```
 
-- multi GPU twitter fine-tuning
+### multi GPU twitter fine-tuning
 ```
 cat <<EOF | oc apply -f -
 apiVersion: v1
@@ -361,7 +362,7 @@ spec:
             name: config-volume
 EOF
 ```
-- single GPU twitter LoRA tuning
+### single GPU twitter LoRA tuning
 ```
 cat <<EOF | oc apply -f -
 apiVersion: v1
@@ -459,7 +460,7 @@ spec:
             name: config-volume
 EOF
 ```
-- multi GPU twitter LoRA tuning
+### multi GPU twitter LoRA tuning
 ```
 cat <<EOF | oc apply -f -
 apiVersion: v1
@@ -470,7 +471,7 @@ data:
   config.json: |
     {
       "accelerate_launch_args": {
-          "num_processes": 1
+          "num_processes": 2
       },
       "model_name_or_path": "/data/models/LLaMa/models/hf/7B",
       "tokenizer_name_or_path": "/data/models/LLaMa/models/hf/7B",
