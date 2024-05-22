@@ -7,8 +7,9 @@
 * * [single GPU twitter fine-tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#single-gpu-twitter-fine-tuning)
 * * [multi GPU twitter fine-tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#multi-gpu-twitter-fine-tuning)
 * [Try testing with the llama model using llama-13b or 7b model](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#5-try-testing-with-the-llama-model-using-llama-13b-or-7b-model)
-* * [single GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#single-gpu-twitter-lora-tuning)
-* * [multi GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#multi-gpu-twitter-lora-tuning)
+
+* * [single GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#single-gpu-llama-lora-tuning)
+* * [multi GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#single-gpu-llama-lora-tuning)
 * [Cleanup](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#cleanup)
 
 ### 0. Pre-reqs:
