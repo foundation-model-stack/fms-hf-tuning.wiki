@@ -97,7 +97,7 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: jim-config
-  namespace: default
+  namespace: fmaas-kubeflow-trainer
 data:
   config.json: |
     {
@@ -143,7 +143,7 @@ apiVersion: "kubeflow.org/v1"
 kind: PyTorchJob
 metadata:
   name: jim-test-image-1
-  namespace: default
+  namespace: fmaas-kubeflow-trainer
   labels:
     kueue.x-k8s.io/queue-name: lq-trainer
 spec:
