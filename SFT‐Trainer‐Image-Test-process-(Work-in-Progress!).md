@@ -92,93 +92,89 @@ oc create secret docker-registry artifactory-docker-jim --docker-username=$ARTIF
 
 3.3 And then run the following command:  (Replace the names where I have jim to what you would like them to be.)
 ```
-cat <<EOF | oc apply -f -
+cat <<EOF | kubectl apply -f -
 apiVersion: v1
 kind: ConfigMap
 metadata:
   name: jim-config
+  namespace: default
 data:
   config.json: |
     {
-        "accelerate_launch_args": {
-          "num_processes": "1"
-        },
-        "model_name_or_path": "/data/models/LLaMa/models/hf/7B-F",
-        "tokenizer_name_or_path": "/data/models/LLaMa//models/hf/7B-F",
-        "training_data_path": "/data/input/twitter_complaints.json",
-        "output_dir": "/data/output/jim",
-        "num_train_epochs": 5.0,
-        "per_device_train_batch_size": 40,
-        "gradient_accumulation_steps": 4,
-        "learning_rate": 1e-5,
-        "response_template": "\n### Label:",
-        "dataset_text_field": "output",
-        "validation_data_path": "/data/input/twitter_complaints.json",
-        "evaluation_strategy": "epoch",
-        "per_device_eval_batch_size": 4,
-        "use_flash_attn": true
+      "accelerate_launch_args": {
+        "num_machines": 1,
+        "num_processes": 2
+      },
+      "model_name_or_path": "bigscience/bloom-560m",
+      "training_data_path": "/etc/config/twitter_complaints_small.json",
+      "output_dir": "/tmp/out",
+      "num_train_epochs": 1.0,
+      "per_device_train_batch_size": 4,
+      "per_device_eval_batch_size": 4,
+      "gradient_accumulation_steps": 4,
+      "evaluation_strategy": "no",
+      "save_strategy": "epoch",
+      "learning_rate": 1e-5,
+      "weight_decay": 0.0,
+      "lr_scheduler_type": "cosine",
+      "logging_steps": 1.0,
+      "packing": false,
+      "include_tokens_per_second": true,
+      "response_template": "\n### Label:",
+      "dataset_text_field": "output",
+      "use_flash_attn": false,
+      "torch_dtype": "float32",
+      "peft_method": "pt",
+      "tokenizer_name_or_path": "bigscience/bloom"
     }
+  twitter_complaints_small.json: |
+    {"Tweet text":"@HMRCcustomers No this is my first job","ID":0,"Label":2,"text_label":"no complaint","output":"### Text: @HMRCcustomers No this is my first job\n\n### Label: no complaint"}
+    {"Tweet text":"@KristaMariePark Thank you for your interest! If you decide to cancel, you can call Customer Care at 1-800-NYTIMES.","ID":1,"Label":2,"text_label":"no complaint","output":"### Text: @KristaMariePark Thank you for your interest! If you decide to cancel, you can call Customer Care at 1-800-NYTIMES.\n\n### Label: no complaint"}
+    {"Tweet text":"If I can't get my 3rd pair of @beatsbydre powerbeats to work today I'm doneski man. This is a slap in my balls. Your next @Bose @BoseService","ID":2,"Label":1,"text_label":"complaint","output":"### Text: If I can't get my 3rd pair of @beatsbydre powerbeats to work today I'm doneski man. This is a slap in my balls. Your next @Bose @BoseService\n\n### Label: complaint"}
+    {"Tweet text":"@EE On Rosneath Arial having good upload and download speeds but terrible latency 200ms. Why is this.","ID":3,"Label":1,"text_label":"complaint","output":"### Text: @EE On Rosneath Arial having good upload and download speeds but terrible latency 200ms. Why is this.\n\n### Label: complaint"}
+    {"Tweet text":"Couples wallpaper, so cute. :) #BrothersAtHome","ID":4,"Label":2,"text_label":"no complaint","output":"### Text: Couples wallpaper, so cute. :) #BrothersAtHome\n\n### Label: no complaint"}
+    {"Tweet text":"@mckelldogs This might just be me, but-- eyedrops? Artificial tears are so useful when you're sleep-deprived and sp\u2026 https:\/\/t.co\/WRtNsokblG","ID":5,"Label":2,"text_label":"no complaint","output":"### Text: @mckelldogs This might just be me, but-- eyedrops? Artificial tears are so useful when you're sleep-deprived and sp\u2026 https:\/\/t.co\/WRtNsokblG\n\n### Label: no complaint"}
+    {"Tweet text":"@Yelp can we get the exact calculations for a business rating (for example if its 4 stars but actually 4.2) or do we use a 3rd party site?","ID":6,"Label":2,"text_label":"no complaint","output":"### Text: @Yelp can we get the exact calculations for a business rating (for example if its 4 stars but actually 4.2) or do we use a 3rd party site?\n\n### Label: no complaint"}
+    {"Tweet text":"@nationalgridus I have no water and the bill is current and paid. Can you do something about this?","ID":7,"Label":1,"text_label":"complaint","output":"### Text: @nationalgridus I have no water and the bill is current and paid. Can you do something about this?\n\n### Label: complaint"}
+    {"Tweet text":"Never shopping at @MACcosmetics again. Every time I go in there, their employees are super rude\/condescending. I'll take my $$ to @Sephora","ID":8,"Label":1,"text_label":"complaint","output":"### Text: Never shopping at @MACcosmetics again. Every time I go in there, their employees are super rude\/condescending. I'll take my $$ to @Sephora\n\n### Label: complaint"}
+    {"Tweet text":"@JenniferTilly Merry Christmas to as well. You get more stunning every year \ufffd\ufffd","ID":9,"Label":2,"text_label":"no complaint","output":"### Text: @JenniferTilly Merry Christmas to as well. You get more stunning every year \ufffd\ufffd\n\n### Label: no complaint"}
 ---
-apiVersion: kubeflow.org/v1
+apiVersion: "kubeflow.org/v1"
 kind: PyTorchJob
 metadata:
   name: jim-test-image-1
-  namespace: fmaas-kubeflow-trainer
+  namespace: default
+  labels:
+    kueue.x-k8s.io/queue-name: lq-trainer
 spec:
   pytorchReplicaSpecs:
     Master:
       replicas: 1
-      restartPolicy: Never
+      restartPolicy: Never # Do not restart the pod on failure. If you do set it to OnFailure, be sure to also set backoffLimit
       template:
-        metadata: {}
         spec:
-          affinity:
-            nodeAffinity:
-              requiredDuringSchedulingIgnoredDuringExecution:
-                nodeSelectorTerms:
-                - matchExpressions:
-                  - key: nvidia.com/gpu.product
-                    operator: In
-                    values:
-                    - NVIDIA-A100-SXM4-80GB
           containers:
-          - env:
-            - name: SFT_TRAINER_CONFIG_JSON_PATH
-              value: /etc/config/config.json
-            image:  $IMAGE
-            imagePullPolicy: IfNotPresent
-            name: pytorch
-            resources:
-              limits:
-                memory: 100Gi
-                nvidia.com/gpu: "1"
-            volumeMounts:
-            - mountPath: /data/output
-              name: output
-            - mountPath: /etc/config
-              name: config-volume
-            - mountPath: /data/models
-              name: models
-            - mountPath: /data/input
-              name: input-data
-          imagePullSecrets:
-          - name: artifactory-docker
+            - name: pytorch
+              image: $IMAGE
+              imagePullPolicy: IfNotPresent
+              command:
+                - "python"
+                - "/app/accelerate_launch.py"
+              env:
+                - name: SFT_TRAINER_CONFIG_JSON_PATH
+                  value: /etc/config/config.json
+              volumeMounts:
+              - name: config-volume
+                mountPath: /etc/config
           volumes:
-          - name: output
-            persistentVolumeClaim:
-              claimName: cos-ray-output
-          - name: models
-            persistentVolumeClaim:
-              claimName: llama-model-pvc
-          - name: input-data
-            persistentVolumeClaim:
-              claimName: cos-ray-test
-          - configMap:
+          - name: config-volume
+            configMap:
+              name: my-config
               items:
               - key: config.json
                 path: config.json
-              name: jim-config
-            name: config-volume
+              - key: twitter_complaints_small.json
+                path: twitter_complaints_small.json
 EOF
 ```
 ## 4. Try the twitter dataset:
