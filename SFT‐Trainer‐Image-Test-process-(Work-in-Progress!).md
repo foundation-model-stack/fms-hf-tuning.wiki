@@ -101,7 +101,7 @@ data:
   config.json: |
     {
         "accelerate_launch_args": {
-          "num_processes": "2"
+          "num_processes": "1"
         },
         "model_name_or_path": "/data/models/LLaMa/models/hf/7B-F",
         "tokenizer_name_or_path": "/data/models/LLaMa//models/hf/7B-F",
