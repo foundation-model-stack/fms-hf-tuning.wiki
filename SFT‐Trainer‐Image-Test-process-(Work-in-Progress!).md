@@ -182,7 +182,10 @@ spec:
 EOF
 ```
 ## 4. Try the twitter dataset:
-
+4.1 Export your image name from step 1.7 above, like this:
+```
+export IMAGE=docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+```
 ### single GPU twitter fine-tuning
 ```
 cat <<EOF | oc apply -f -
@@ -238,7 +241,7 @@ spec:
           - env:
             - name: SFT_TRAINER_CONFIG_JSON_PATH
               value: /etc/config/config.json
-            image:  docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+            image:  $IMAGE
             imagePullPolicy: IfNotPresent
             name: pytorch
             resources:
@@ -255,7 +258,7 @@ spec:
             - mountPath: /data/input
               name: input-data
           imagePullSecrets:
-          - name: artifactory-docker-anh
+          - name: artifactory-docker
           volumes:
           - name: output
             persistentVolumeClaim:
@@ -330,7 +333,7 @@ spec:
           - env:
             - name: SFT_TRAINER_CONFIG_JSON_PATH
               value: /etc/config/config.json
-            image:  docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+            image:  $IMAGE
             imagePullPolicy: IfNotPresent
             name: pytorch
             resources:
@@ -347,7 +350,7 @@ spec:
             - mountPath: /data/input
               name: input-data
           imagePullSecrets:
-          - name: artifactory-docker-anh
+          - name: artifactory-docker
           volumes:
           - name: output
             persistentVolumeClaim:
@@ -371,6 +374,10 @@ EOF
 ### multi GPU twitter LoRA tuning
 
 ## 5. Try testing with the llama model using llama-13b or 7b model
+5.1 Export your image name from step 1.7 above, like this:
+```
+export IMAGE=docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+```
 ### single GPU llama fine-tuning
 ### multi GPU llama fine-tuning
 ### single GPU llama LoRA tuning
@@ -435,7 +442,7 @@ spec:
           - env:
             - name: SFT_TRAINER_CONFIG_JSON_PATH
               value: /etc/config/config.json
-            image:  docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+            image:  $IMAGE
             imagePullPolicy: IfNotPresent
             name: pytorch
             resources:
@@ -452,7 +459,7 @@ spec:
             - mountPath: /data/input
               name: input-data
           imagePullSecrets:
-          - name: artifactory-docker-anh
+          - name: artifactory-docker
           volumes:
           - name: output
             persistentVolumeClaim:
@@ -533,7 +540,7 @@ spec:
           - env:
             - name: SFT_TRAINER_CONFIG_JSON_PATH
               value: /etc/config/config.json
-            image:  docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
+            image:  $IMAGE
             imagePullPolicy: IfNotPresent
             name: pytorch
             resources:
@@ -550,7 +557,7 @@ spec:
             - mountPath: /data/input
               name: input-data
           imagePullSecrets:
-          - name: artifactory-docker-anh
+          - name: artifactory-docker
           volumes:
           - name: output
             persistentVolumeClaim:
