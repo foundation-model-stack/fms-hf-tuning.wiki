@@ -379,6 +379,7 @@ EOF
 export IMAGE=docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:jb-test-v0.1.0-rc.1_ubi9_py311
 ```
 ### single GPU llama fine-tuning
+```
 cat <<EOF | oc apply -f -
 apiVersion: v1
 kind: ConfigMap
