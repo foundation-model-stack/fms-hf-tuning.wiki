@@ -166,6 +166,8 @@ spec:
               volumeMounts:
               - name: config-volume
                 mountPath: /etc/config
+          imagePullSecrets:
+          - name: artifactory-docker
           volumes:
           - name: config-volume
             configMap:
