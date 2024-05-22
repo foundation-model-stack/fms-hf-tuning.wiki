@@ -169,7 +169,7 @@ spec:
           volumes:
           - name: config-volume
             configMap:
-              name: my-config
+              name: jim-config
               items:
               - key: config.json
                 path: config.json
