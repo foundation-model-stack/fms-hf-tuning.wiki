@@ -665,6 +665,7 @@ EOF
 ```
 
 ### multi GPU llama LoRA tuning
+```
 cat <<EOF | oc apply -f -
 apiVersion: v1
 kind: ConfigMap
