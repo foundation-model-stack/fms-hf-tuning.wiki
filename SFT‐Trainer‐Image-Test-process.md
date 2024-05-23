@@ -1,5 +1,7 @@
+NOTE: Work in progress
+
 # Table of Contents
-* [Pre-reqs](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#0-pre-reqs)
+* [Pre-reqs](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process#0-pre-reqs)
 * [Build an Artifactory Image](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#1-build-an-artifactory-image)
 * [Login to your cluster:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#2-login-to-your-cluster)
 * [Run a quick PT Twitter test](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)#3-run-a-quick-pt-twitter-test)
