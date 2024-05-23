@@ -16,7 +16,7 @@ NOTE: Work in progress
 * * [single GPU llama fine-tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process#single-gpu-llama-fine-tuning)
 * * [multi GPU llama fine-tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process#multi-gpu-llama-fine-tuning)
 * * [single GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process#single-gpu-llama-lora-tuning)
-* * [multi GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process#single-gpu-llama-lora-tuning)
+* * [multi GPU twitter LoRA tuning](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process#multi-gpu-llama-lora-tuning)
 * [Cleanup](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process#cleanup)
 
 ### 0. Pre-reqs:
