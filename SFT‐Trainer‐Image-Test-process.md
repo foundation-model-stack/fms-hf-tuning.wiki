@@ -599,7 +599,7 @@ data:
         "response_template": "\n### Label:",
         "dataset_text_field": "output",
         "validation_data_path": "/data/input/twitter_complaints.json",
-        "evaluation_strategy": "epoch",
+        "eval_strategy": "epoch",
         "per_device_eval_batch_size": 4,
         "use_flash_attn": true
     }
@@ -690,7 +690,7 @@ data:
         "response_template": "\n### Label:",
         "dataset_text_field": "output",
         "validation_data_path": "/data/input/twitter_complaints.json",
-        "evaluation_strategy": "epoch",
+        "eval_strategy": "epoch",
         "per_device_eval_batch_size": 4,
         "use_flash_attn": true
     }
