@@ -69,7 +69,7 @@ fms-hf-tuning            v0.2.0-rc.1
 ```
 # Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go:
 
-4.1 Merge the release candidate into the release branch.  I did this on my laptop with the following steps:
+## 4.1 Merge the release candidate into the release branch.  I did this on my laptop with the following steps:
 ```
 mkdir RELEASE ; cd RELEASE
 git clone https://github.com/foundation-model-stack/fms-hf-tuning.git -b release
