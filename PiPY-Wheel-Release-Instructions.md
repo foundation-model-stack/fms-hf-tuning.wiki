@@ -44,7 +44,7 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
-# Step 3. Initial verifying of the release:
+## Step 3. Initial verifying of the release:
 3.1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
