@@ -31,7 +31,7 @@ Release branch that is stable and tested that RH pulls from
 
 1.3 For the other items:
 ```
-For release title, I'm using: v0.1.0-rc.1
+For release title, I'm using: v0.2.0-rc.1
 For Target - Leave it at main
 Click on "Generate Release notes"
 Don't Click on "Set as the latest release"
@@ -44,41 +44,17 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
-# Step 3. Create the Ready for Red Hat release when the IBM testing is complete and we're ready to go:
-
-3.1 Go to the release branch here: https://github.com/foundation-model-stack/fms-hf-tuning/tree/release
-
-3.2 Click on "Sync fork"  (Make sure it's coming from the above release candidate tag, for example: `v0.1.0-rc.1`
-
-3.3 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
-
-3.4 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0` and press "create tag on publish"
-
-3.5 For the other items:
-```
-For release title, I'm using: v0.1.0
-For Target - Change it from main to release  
-Click on "Generate Release notes"
-Click on "Set as the latest release"  (If that option is there...)
-```
-3.6 Click on Publish release
-
-## Step 4. Check the github actions to make sure it runs to completion
-https://github.com/foundation-model-stack/fms-hf-tuning/actions
-
-It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
-
-# Step 5. Initial verifying of the release:
-5.1.  See that you can clone the new tag:
+# Step 3. Initial verifying of the release:
+3.1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
 for example:
 ```
-git clone --branch v0.1.0-rc.1 https://github.com/foundation-model-stack/fms-hf-tuning.git
+git clone --branch v0.2.0-rc.1 https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
 
-5.2.  See if you can install the new pypi file:
+3.2.  See if you can install the new pypi file:
 ```
 python -m venv .env
 source .env/bin/activate
@@ -88,12 +64,70 @@ pip install fms-hf-tuning
 and it should return the right version
 ```
 pip list |grep fms
-fms-hf-tuning            v0.1.0-rc.1
+fms-hf-tuning            v0.2.0-rc.1
 ```
-## Step 6. Let people know on the slack channel that the release is ready.  For example:
+# Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go:
+
+4.1 Merge the release candidate into the release branch.  I did this on my laptop with the following steps:
+```
+mkdir RELEASE ; cd RELEASE
+git clone https://github.com/foundation-model-stack/fms-hf-tuning.git -b release
+cd fms-hf-tuning
+git branch
+git remote -v
+git fetch --tags origin
+git tag -l
+git merge <tag_name>  for example
+git merge v0.2.0-rc.1
+git push
+```
+
+## Step 5. Create a new release:
+5.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
+
+5.2  Click on "Choose a tag" and type in the new tag name.  For example, `v0.2.0` and press "create tag on publish"
+
+5.3 For the other items:
+```
+For release title, I'm using: v0.2.0
+For Target - Change it from main to release  
+Click on "Generate Release notes"
+Click on "Set as the latest release"  (If that option is there...)
+```
+3.6 Click on Publish release
+
+## Step 6. Check the github actions to make sure it runs to completion
+https://github.com/foundation-model-stack/fms-hf-tuning/actions
+
+It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
+
+# Step 7. Verifying the new release:
+7.1.  See that you can clone the new tag:
+```
+git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
+```
+for example:
+```
+git clone --branch v0.2.0 https://github.com/foundation-model-stack/fms-hf-tuning.git
+```
+
+7.2.  See if you can install the new pypi file:
+```
+python -m venv .env
+source .env/bin/activate
+pip install --upgrade pip
+pip install fms-hf-tuning
+```
+and it should return the right version
+```
+pip list |grep fms
+fms-hf-tuning            v0.2.0
+```
+
+## Step 8. Let people know on the slack channel that the release is ready.  For example:
 https://ibm-research.slack.com/archives/C0698T0FW3S/p1716242505819769
 
-# Step 7. Manual testing using GPUs on DevStg
+# Step 9. Manual testing using GPUs on DevStg
 See this wiki:  https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)
 
 
