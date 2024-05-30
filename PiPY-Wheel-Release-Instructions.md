@@ -4,7 +4,12 @@
 * [Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-2-check-the-github-actions-to-make-sure-it-runs-to-completion)
 * [Initial verifying of the release:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-initial-verifying-of-the-release)
 * [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-4-create-the-ready-for-red-hat-release-when-the-ibm-release-candidate-testing-is-complete-and-were-ready-to-go)
-* [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-manual-testing-using-gpus-on-devstg)
+* [Merge the release candidate into the release branch](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#41-merge-the-release-candidate-into-the-release-branch--i-did-this-on-my-laptop-with-the-following-steps)
+* [Create a new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-create-a-new-release)
+* [Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-check-the-github-actions-to-make-sure-it-runs-to-completion)
+* [Verifying the new real release)[https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-7-verifying-the-new-release]
+* [Let people know on the slack channel that the release is ready](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-8-let-people-know-on-the-slack-channel-that-the-release-is-ready--for-example\)
+* [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-9-manual-testing-using-gpus-on-devstg)
 
 # Goals
 
@@ -129,6 +134,6 @@ fms-hf-tuning            v0.2.0
 https://ibm-research.slack.com/archives/C0698T0FW3S/p1716242505819769
 
 # Step 9. Manual testing using GPUs on DevStg
-See this wiki:  https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process-(Work-in-Progress!)
+See this wiki:  https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process)
 
 
