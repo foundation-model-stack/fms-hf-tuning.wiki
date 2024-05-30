@@ -8,7 +8,7 @@
 * [Create a new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-create-a-new-release)
 * [Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-check-the-github-actions-to-make-sure-it-runs-to-completion)
 * [Verifying the new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-7-verifying-the-new-release)
-* [Let people know on the slack channel that the release is ready](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-8-let-people-know-on-the-slack-channel-that-the-release-is-ready--for-example\)
+* [Let people know on the slack channel that the release is ready](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-8-let-people-know-on-the-slack-channel-that-the-release-is-ready--for-example)
 * [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-9-manual-testing-using-gpus-on-devstg)
 
 # Goals
