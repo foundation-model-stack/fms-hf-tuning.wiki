@@ -88,7 +88,7 @@ git merge v0.2.0-rc.1
 git push
 ```
 
-## Step 5. Create a new release:
+## Step 5. Create a new real release:
 5.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
 
 5.2  Click on "Choose a tag" and type in the new tag name.  For example, `v0.2.0` and press "create tag on publish"
