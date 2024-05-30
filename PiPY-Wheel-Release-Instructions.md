@@ -1,8 +1,10 @@
 # Table of Contents
 * [Goals](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#goals)
 * [Creating a new wheel pre-release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#creating-a-new-wheel-pre-release)
-* [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-create-the-ready-for-red-hat-release-when-the-ibm-testing-is-complete-and-were-ready-to-go)
-* [Initial verifying of the release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-initial-verifying-of-the-release)
+* [Step 2. Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-2-check-the-github-actions-to-make-sure-it-runs-to-completion)
+* [Step 3. Initial verifying of the release:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-initial-verifying-of-the-release)
+# [Create the Ready for Red Hat release}(
+* [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-4-create-the-ready-for-red-hat-release-when-the-ibm-release-candidate-testing-is-complete-and-were-ready-to-go)
 * [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-manual-testing-using-gpus-on-devstg)
 
 # Goals
