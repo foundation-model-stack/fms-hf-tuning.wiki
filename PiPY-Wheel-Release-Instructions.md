@@ -7,9 +7,10 @@
 * [Merge the release candidate into the release branch](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#41-merge-the-release-candidate-into-the-release-branch--i-did-this-on-my-laptop-with-the-following-steps)
 * [Create a new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-create-a-new-real-release)
 * [Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-check-the-github-actions-to-make-sure-it-runs-to-completion)
-* [Verifying the new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-7-verifying-the-new-release)
-* [Let people know on the slack channel that the release is ready](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-8-let-people-know-on-the-slack-channel-that-the-release-is-ready--for-example)
-* [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-9-manual-testing-using-gpus-on-devstg)
+* [Make an artificatory release image](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-7-make-an-artificatory-release-image)
+* [Verifying the new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-8-verifying-the-new-real-release)
+* [Let people know on the slack channel that the release is ready](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-9-let-people-know-on-the-slack-channel-that-the-release-is-ready--for-example)
+* [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-10-manual-testing-using-gpus-on-devstg)
 
 # Goals
 
@@ -163,7 +164,7 @@ which on the public side would be:
 ```
 docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:4304af0_ubi9_py311
 ```
-# Step 8. Verifying the new release:
+# Step 8. Verifying the new real release:
 8.1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
