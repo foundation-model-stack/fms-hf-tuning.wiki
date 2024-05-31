@@ -153,7 +153,16 @@ docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtua
 
 7.8 Once the PR is merged, it'll result in an "official" release image.  Can see that here:
 
+https://v3.travis.ibm.com/github/ai-foundation/sft-trainer-image/builds/20051870
 
+Which ended up with an image of:
+```
+docker-na-private.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:4304af0_ubi9_py311.main
+```
+which on the public side would be:
+```
+docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:4304af0_ubi9_py311.main
+```
 # Step 8. Verifying the new release:
 8.1.  See that you can clone the new tag:
 ```
