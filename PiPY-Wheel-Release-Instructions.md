@@ -100,15 +100,62 @@ For Target - Change it from main to release
 Click on "Generate Release notes"
 Click on "Set as the latest release"  (If that option is there...)
 ```
-3.6 Click on Publish release
+5.4 Click on Publish release
+
+5.5 It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
 
 ## Step 6. Check the github actions to make sure it runs to completion
 https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
-It should show up as available as a release on pypi here: https://pypi.org/project/fms-hf-tuning/#history
+## Step 7. Make an artificatory release image:
+7.1 Clone or pull the latest copy of sft-trainer-image
+```
+git clone  https://github.ibm.com/ai-foundation/sft-trainer-image.git
+cd sft-trainer-image
+```
+7.2 make a new branch
+```
+git checkout -b release-v0.2.0
+```
+7.3 Clone the new tag into the sft-trainer repo: 
+```
+git clone --branch v0.2.0 https://github.com/foundation-model-stack/fms-hf-tuning.git
+```
+7.4 git add the new folder with the right tag version of fms-hf-tuning
+```
+git add fms-hf-tuning
+```
+7.5 Commit it and push
+```
+git commit -sm "0.2.0 release for sft-trainer"
+git push --set-upstream origin release-v0.2.0
+```
+7.6 Create a PR:
 
-# Step 7. Verifying the new release:
-7.1.  See that you can clone the new tag:
+for example:
+https://github.ibm.com/ai-foundation/sft-trainer-image/pull/new/release-v0.2.0
+
+Results in: https://github.ibm.com/ai-foundation/sft-trainer-image/pull/14
+
+7.7 The interim image is created.
+
+You can see it here:
+https://v3.travis.ibm.com/github/ai-foundation/sft-trainer-image/builds/20049215
+
+It shows:
+```
+docker-na-private.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:release-v0.2.0_ubi9_py311
+```
+which should compute to:
+```
+docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:release-v0.2.0_ubi9_py311
+```
+
+7.8 Once the PR is merged, it'll result in an "official" release image.  Can see that here:
+
+
+# Step 8. Verifying the new release:
+8.1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
@@ -117,7 +164,7 @@ for example:
 git clone --branch v0.2.0 https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
 
-7.2.  See if you can install the new pypi file:
+8.2.  See if you can install the new pypi file:
 ```
 python -m venv .env
 source .env/bin/activate
@@ -130,10 +177,12 @@ pip list |grep fms
 fms-hf-tuning            v0.2.0
 ```
 
-## Step 8. Let people know on the slack channel that the release is ready.  For example:
-https://ibm-research.slack.com/archives/C0698T0FW3S/p1716242505819769
+## Step 9. Let people know on the slack channel that the release is ready.  For example:
+0.1.0: https://ibm-research.slack.com/archives/C0698T0FW3S/p1716242505819769
+and
+0.2.0 https://ibm-research.slack.com/archives/C0698T0FW3S/p1717112087215109
 
-# Step 9. Manual testing using GPUs on DevStg
+# Step 10. Manual testing using GPUs on DevStg
 See this wiki:  https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process)
 
 
