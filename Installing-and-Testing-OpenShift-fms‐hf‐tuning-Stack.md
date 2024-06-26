@@ -312,7 +312,7 @@ spec:
               #image: quay.io/jbusche/fms-hf-tuning:issue758-1
               #image: quay.io/modh/fms-hf-tuning:01b3824c9aba22d9d0695399681e6f0507840e7f
               #image: quay.io/modh/fms-hf-tuning:a130d1c890501a4fac1d9522f1198b6273ade2d4
-              image: quay.io/modh/fms-hf-tuning:bb5fd1d5b5e7e1bc72859588d3cfc9274088f8df
+              image: quay.io/modh/fms-hf-tuning:release
               imagePullPolicy: IfNotPresent
               command:
                 - "python"
