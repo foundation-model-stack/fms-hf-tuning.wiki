@@ -193,6 +193,6 @@ and
 0.2.0 https://ibm-research.slack.com/archives/C0698T0FW3S/p1717112087215109
 
 # Step 10. Manual testing using GPUs on DevStg
-See this wiki:  https://github.com/foundation-model-stack/fms-hf-tuning/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process)
+WIKI is removed...
 
 
