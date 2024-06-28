@@ -66,7 +66,7 @@ git clone --branch v0.2.0-rc.1 https://github.com/foundation-model-stack/fms-hf-
 python -m venv .env
 source .env/bin/activate
 pip install --upgrade pip
-pip install fms-hf-tuning
+pip install fms-hf-tuning==v0.2.0-rc.1
 ```
 and it should return the right version
 ```
