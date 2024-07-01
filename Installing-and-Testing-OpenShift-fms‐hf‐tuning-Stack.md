@@ -473,7 +473,7 @@ oc delete dsci default-dsci
 Cleanup of ODH operators (if you want that)
 ```
 oc delete sub authorino-operator opendatahub-operator servicemeshoperator -n openshift-operators
-oc delete csv authorino-operator.v0.11.1 opendatahub-operator.v2.11.0 servicemeshoperator.v2.5.1 
+oc delete csv authorino-operator.v0.11.1  opendatahub-operator.v2.14.0 servicemeshoperator.v2.5.2 
 ```
 
 
