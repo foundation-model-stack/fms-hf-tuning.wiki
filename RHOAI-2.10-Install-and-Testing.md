@@ -2,14 +2,14 @@ Refer to the Red Hat docs here for more detail:
 https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/2.10/html-single/installing_and_uninstalling_openshift_ai_self-managed/index
 
 Table of Contents
-* [0. Prerequisites]()
-* [1. Install the Red Hat OpenShift AI Operator]()
-* [2. Install DSCI]()
-* [3. Install the Red Hat OpenShift AI components via DSC]()
-* [4. Check that everything is running]()
-* [5. Configure your Kueue minimum requirements:]()
-* [6. Testing]()
-* [7. Cleanup]()
+* [0. Prerequisites](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#0-prerequisites)
+* [1. Install the Red Hat OpenShift AI Operator](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#1-install-the-red-hat-openshift-ai-operator)
+* [2. Install DSCI](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#2-install-dsci)
+* [3. Install the Red Hat OpenShift AI components via DSC](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#3-install-the-red-hat-openshift-ai-components-via-dsc)
+* [4. Check that everything is running](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#4-check-that-everything-is-running)
+* [5. Configure your Kueue minimum requirements:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#5-configure-your-kueue-minimum-requirements)
+* [6. Testing](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#6-testing)
+* [7. Cleanup](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#7-cleanup)
 
 ## 0. Prerequisites
 0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.14.17)
