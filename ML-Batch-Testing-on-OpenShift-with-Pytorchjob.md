@@ -15,9 +15,11 @@ git clone --recursive https://github.com/project-codeflare/mlbatch.git
 cd mlbatch
 ```
 
-## I followed the SETUP.md very closely and it worked...  I think the only difference would be to change KubeRay in the dsc to  `managementState: Removed`
+## Installation
+I followed the SETUP.md very closely and it worked...  I think the only difference would be to change KubeRay in the dsc to  `managementState: Removed`
 
-## To run the pytorchjob, I did this:
+## Run the pytorchjob
+I did this:
 ```
 cat <<EOF | kubectl apply -f -
 apiVersion: v1
