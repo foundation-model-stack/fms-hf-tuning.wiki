@@ -64,19 +64,16 @@ apiVersion: dscinitialization.opendatahub.io/v1
 metadata:
   name: default-dsci
 spec:
-  applicationsNamespace: opendatahub
-  monitoring:
-    managementState: Managed
-    namespace: opendatahub
-  serviceMesh:
-    auth:
-      audiences:
-      - https://kubernetes.default.svc
-    controlPlane:
-      metricsCollection: Istio
-      name: data-science-smcp
-      namespace: istio-system
-    managementState: Managed
+ applicationsNamespace: redhat-ods-applications
+ monitoring:
+   managementState: Managed
+   namespace: redhat-ods-monitoring
+ serviceMesh:
+   controlPlane:
+     metricsCollection: Istio
+     name: data-science-smcp
+     namespace: istio-system
+   managementState: Managed
   trustedCABundle:
     customCABundle: ""
     managementState: Managed
