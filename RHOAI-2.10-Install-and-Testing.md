@@ -62,7 +62,7 @@ EOF
 ```
 and make sure it works:
 ```
-oc get pods -n openshift-operators
+watch oc get pods -n openshift-operators
 ```
 and it should look something like this:
 ```
