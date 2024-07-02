@@ -151,7 +151,14 @@ oc get pods -n openshift-operators
 ```
 Will return:
 ```
-istio-operator-6c99f6bf7b-rrh2j   1/1     Running   0          31m
+NAME                              READY   STATUS    RESTARTS        AGE
+istio-cni-node-v2-5-9qkw7         1/1     Running   0               84s
+istio-cni-node-v2-5-dbtz5         1/1     Running   0               84s
+istio-cni-node-v2-5-drc9l         1/1     Running   0               84s
+istio-cni-node-v2-5-k4x4t         1/1     Running   0               84s
+istio-cni-node-v2-5-pbltn         1/1     Running   0               84s
+istio-cni-node-v2-5-xbmz5         1/1     Running   0               84s
+istio-operator-6c99f6bf7b-4ckdx   1/1     Running   1 (2m39s ago)   2m56s
 ```
 4.3 Check that the DSC components are running:
 ```
