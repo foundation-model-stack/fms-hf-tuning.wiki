@@ -2,7 +2,11 @@ Refer to the Red Hat docs here for more detail:
 https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/2.10/html-single/installing_and_uninstalling_openshift_ai_self-managed/index
 
 Table of Contents
-* [Prerequisites]()
+* [0. Prerequisites]()
+* [1. Install the Red Hat OpenShift AI Operator]()
+* [2. Install DSCI]()
+* [3. Install the Red Hat OpenShift AI components via DSC]()
+* [4. Check that everything is running]()
 
 ## 0. Prerequisites
 0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.14.17)
@@ -103,6 +107,185 @@ spec:
     trainingoperator:
       managementState: Managed
 EOF
+```
+## 4. Check that everything is running
+4.1 Check that your operators are running:
+```
+oc get pods -n redhat-ods-operator
+```
+Will return:
+```
+NAME                              READY   STATUS    RESTARTS   AGE
+rhods-operator-7c54d9d6b5-j97mv   1/1     Running   0          22h
+```
+4.2 Check that the DSC components are running:
+```
+oc get pods -n redhat-ods-applications
+```
+Will return:
+```
+NAME                                          READY   STATUS    RESTARTS   AGE
+kubeflow-training-operator-77b578788c-bbgfk   1/1     Running   0          22h
+kueue-controller-manager-6b44689c95-r6qnq     1/1     Running   0          22h
+rhods-dashboard-6bdd7cd569-7t4b8              2/2     Running   0          22h
+rhods-dashboard-6bdd7cd569-cwnrb              2/2     Running   0          22h
+rhods-dashboard-6bdd7cd569-j8sgv              2/2     Running   0          22h
+rhods-dashboard-6bdd7cd569-tq5d8              2/2     Running   0          22h
+rhods-dashboard-6bdd7cd569-xwj8n              2/2     Running   0          22h
+```
+## 5. Configure your Kueue minimum requirements:
+```
+cat <<EOF | kubectl apply -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "cpu-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cq-small"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory"]
+    flavors:
+    - name: "cpu-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 5
+      - name: "memory"
+        nominalQuota: 20Gi
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: lq-trainer
+  namespace: default
+spec:
+  clusterQueue: cq-small
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p1
+value: 30000
+description: "high priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p2
+value: 10000
+description: "low priority"
+EOF
+```
+## 6. Testing
+6.1 I've been using Ted's script, changing the image tag depending on the fms-hf-tuning image that we want to use.
+```
+cat <<EOF | kubectl apply -f -
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-config
+  namespace: default
+data:
+  config.json: |
+    {
+      "accelerate_launch_args": {
+        "num_machines": 1,
+        "num_processes": 2
+      },
+      "model_name_or_path": "bigscience/bloom-560m",
+      "training_data_path": "/etc/config/twitter_complaints_small.json",
+      "output_dir": "/tmp/out",
+      "num_train_epochs": 1.0,
+      "per_device_train_batch_size": 4,
+      "per_device_eval_batch_size": 4,
+      "gradient_accumulation_steps": 4,
+      "eval_strategy": "no",
+      "save_strategy": "epoch",
+      "learning_rate": 1e-5,
+      "weight_decay": 0.0,
+      "lr_scheduler_type": "cosine",
+      "logging_steps": 1.0,
+      "packing": false,
+      "include_tokens_per_second": true,
+      "response_template": "\n### Label:",
+      "dataset_text_field": "output",
+      "use_flash_attn": false,
+      "torch_dtype": "float32",
+      "peft_method": "pt",
+      "tokenizer_name_or_path": "bigscience/bloom"
+    }
+  twitter_complaints_small.json: |
+    {"Tweet text":"@HMRCcustomers No this is my first job","ID":0,"Label":2,"text_label":"no complaint","output":"### Text: @HMRCcustomers No this is my first job\n\n### Label: no complaint"}
+    {"Tweet text":"@KristaMariePark Thank you for your interest! If you decide to cancel, you can call Customer Care at 1-800-NYTIMES.","ID":1,"Label":2,"text_label":"no complaint","output":"### Text: @KristaMariePark Thank you for your interest! If you decide to cancel, you can call Customer Care at 1-800-NYTIMES.\n\n### Label: no complaint"}
+    {"Tweet text":"If I can't get my 3rd pair of @beatsbydre powerbeats to work today I'm doneski man. This is a slap in my balls. Your next @Bose @BoseService","ID":2,"Label":1,"text_label":"complaint","output":"### Text: If I can't get my 3rd pair of @beatsbydre powerbeats to work today I'm doneski man. This is a slap in my balls. Your next @Bose @BoseService\n\n### Label: complaint"}
+    {"Tweet text":"@EE On Rosneath Arial having good upload and download speeds but terrible latency 200ms. Why is this.","ID":3,"Label":1,"text_label":"complaint","output":"### Text: @EE On Rosneath Arial having good upload and download speeds but terrible latency 200ms. Why is this.\n\n### Label: complaint"}
+    {"Tweet text":"Couples wallpaper, so cute. :) #BrothersAtHome","ID":4,"Label":2,"text_label":"no complaint","output":"### Text: Couples wallpaper, so cute. :) #BrothersAtHome\n\n### Label: no complaint"}
+    {"Tweet text":"@mckelldogs This might just be me, but-- eyedrops? Artificial tears are so useful when you're sleep-deprived and sp\u2026 https:\/\/t.co\/WRtNsokblG","ID":5,"Label":2,"text_label":"no complaint","output":"### Text: @mckelldogs This might just be me, but-- eyedrops? Artificial tears are so useful when you're sleep-deprived and sp\u2026 https:\/\/t.co\/WRtNsokblG\n\n### Label: no complaint"}
+    {"Tweet text":"@Yelp can we get the exact calculations for a business rating (for example if its 4 stars but actually 4.2) or do we use a 3rd party site?","ID":6,"Label":2,"text_label":"no complaint","output":"### Text: @Yelp can we get the exact calculations for a business rating (for example if its 4 stars but actually 4.2) or do we use a 3rd party site?\n\n### Label: no complaint"}
+    {"Tweet text":"@nationalgridus I have no water and the bill is current and paid. Can you do something about this?","ID":7,"Label":1,"text_label":"complaint","output":"### Text: @nationalgridus I have no water and the bill is current and paid. Can you do something about this?\n\n### Label: complaint"}
+    {"Tweet text":"Never shopping at @MACcosmetics again. Every time I go in there, their employees are super rude\/condescending. I'll take my $$ to @Sephora","ID":8,"Label":1,"text_label":"complaint","output":"### Text: Never shopping at @MACcosmetics again. Every time I go in there, their employees are super rude\/condescending. I'll take my $$ to @Sephora\n\n### Label: complaint"}
+    {"Tweet text":"@JenniferTilly Merry Christmas to as well. You get more stunning every year \ufffd\ufffd","ID":9,"Label":2,"text_label":"no complaint","output":"### Text: @JenniferTilly Merry Christmas to as well. You get more stunning every year \ufffd\ufffd\n\n### Label: no complaint"}
+---
+apiVersion: "kubeflow.org/v1"
+kind: PyTorchJob
+metadata:
+  name: ted-kfto-sft
+  namespace: default
+  labels:
+    kueue.x-k8s.io/queue-name: lq-trainer
+spec:
+  pytorchReplicaSpecs:
+    Master:
+      replicas: 1
+      restartPolicy: Never # Do not restart the pod on failure. If you do set it to OnFailure, be sure to also set backoffLimit
+      template:
+        spec:
+          containers:
+            - name: pytorch
+              # This is the temp location util image is officially released
+              #image: image-registry.openshift-image-registry.svc:5000/opendatahub/fms-hf-tuning:0.0.1rc7
+              #image: quay.io/jbusche/fms-hf-tuning:issue758-1
+              #image: quay.io/modh/fms-hf-tuning:01b3824c9aba22d9d0695399681e6f0507840e7f
+              #image: quay.io/modh/fms-hf-tuning:a130d1c890501a4fac1d9522f1198b6273ade2d4
+              image: quay.io/modh/fms-hf-tuning:release
+              imagePullPolicy: IfNotPresent
+              command:
+                - "python"
+                - "/app/accelerate_launch.py"
+              env:
+                - name: SFT_TRAINER_CONFIG_JSON_PATH
+                  value: /etc/config/config.json
+              volumeMounts:
+              - name: config-volume
+                mountPath: /etc/config
+          volumes:
+          - name: config-volume
+            configMap:
+              name: my-config
+              items:
+              - key: config.json
+                path: config.json
+              - key: twitter_complaints_small.json
+                path: twitter_complaints_small.json
+EOF
+```
+6.2 And then in a perfect world, it'll start up a pytorchjob and run to completion:
+```
+watch oc get pytorchjobs,pods -n default
+```
+and it'll look like this:
+```
+Every 2.0s: oc get pytorchjobs,pods -n default                                api.ted414.cp.fyre.ibm.com: Wed Apr 24 18:34:49 2024
+
+NAME                                   STATE	   AGE
+pytorchjob.kubeflow.org/ted-kfto-sft   Succeeded   58m
+
+NAME                        READY   STATUS	RESTARTS   AGE
+pod/ted-kfto-sft-master-0   0/1     Completed   0          58m
 ```
 
 
