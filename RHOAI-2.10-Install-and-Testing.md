@@ -95,7 +95,14 @@ spec:
     datasciencepipelines:
       managementState: Removed
     kserve:
-      managementState: Removed  
+      managementState: Managed
+      serving:
+        ingressGateway:
+          certificate:
+            secretName: knative-serving-cert
+            type: SelfSigned
+        managementState: Managed
+        name: knative-serving 
     kueue:
       managementState: Manaaged
     modelmeshserving:
