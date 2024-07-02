@@ -13,3 +13,96 @@ Table of Contents
 ```
 oc login --token=sha256~OgYOYAA0ONu.... --server=https://api.jim414.cp.fyre.ibm.com:6443
 ```
+
+## 1. Install the Red Hat OpenShift AI Operator 
+1.1 Create a namespace:
+```
+cat << EOF | oc apply -f -
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: redhat-ods-operator 
+EOF
+```
+1.2 Create an OperatorGroup
+```
+cat << EOF | oc apply -f -
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: rhods-operator
+  namespace: redhat-ods-operator
+EOF
+```
+1.3 Create a subscription
+```
+cat << EOF | oc apply -f -
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: rhods-operator
+  namespace: redhat-ods-operator 
+spec:
+  name: rhods-operator
+  channel: stable 
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+EOF
+```
+## 2. Install DSCI
+```
+cat << EOF | oc apply -f -
+kind: DSCInitialization
+apiVersion: dscinitialization.opendatahub.io/v1
+metadata:
+  name: default-dsci
+spec:
+  applicationsNamespace: opendatahub
+  monitoring:
+    managementState: Managed
+    namespace: opendatahub
+  serviceMesh:
+    auth:
+      audiences:
+      - https://kubernetes.default.svc
+    controlPlane:
+      metricsCollection: Istio
+      name: data-science-smcp
+      namespace: istio-system
+    managementState: Managed
+  trustedCABundle:
+    customCABundle: ""
+    managementState: Managed
+EOF
+```
+## 3. Install the Red Hat OpenShift AI components via DSC
+```
+cat << EOF | oc apply -f -
+apiVersion: datasciencecluster.opendatahub.io/v1
+kind: DataScienceCluster
+metadata:
+  name: default-dsc
+spec:
+  components:
+    codeflare:
+      managementState: Removed
+    dashboard:
+      managementState: Manaaged
+    datasciencepipelines:
+      managementState: Removed
+    kserve:
+      managementState: Removed  
+    kueue:
+      managementState: Manaaged
+    modelmeshserving:
+      managementState: Removed
+    ray:
+      managementState: Removed
+    workbenches:
+      managementState: Removed
+    trainingoperator:
+      managementState: Managed
+EOF
+```
+
+
