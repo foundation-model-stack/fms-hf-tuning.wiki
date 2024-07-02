@@ -56,6 +56,10 @@ spec:
   sourceNamespace: openshift-marketplace
 EOF
 ```
+And watch that it starts:
+```
+watch oc get pods -n redhat-ods-operator
+```
 ## 2. Install DSCI
 ```
 cat << EOF | oc apply -f -
