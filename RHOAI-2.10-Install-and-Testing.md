@@ -124,7 +124,7 @@ spec:
         managementState: Managed
         name: knative-serving 
     kueue:
-      managementState: Manaaged
+      managementState: Managed
     modelmeshserving:
       managementState: Removed
     ray:
@@ -145,7 +145,15 @@ Will return:
 NAME                              READY   STATUS    RESTARTS   AGE
 rhods-operator-7c54d9d6b5-j97mv   1/1     Running   0          22h
 ```
-4.2 Check that the DSC components are running:
+4.2 Check that the service mesh operator is running:
+```
+oc get pods -n openshift-operators 
+```
+Will return:
+```
+istio-operator-6c99f6bf7b-rrh2j   1/1     Running   0          31m
+```
+4.3 Check that the DSC components are running:
 ```
 oc get pods -n redhat-ods-applications
 ```
