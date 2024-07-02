@@ -101,7 +101,7 @@ default-dsci   16m   Ready   2024-07-02T19:56:18Z
 
 ## 3. Install the Red Hat OpenShift AI components via DSC
 ```
-cat << EOF | oc update -f -
+cat << EOF | oc apply -f -
 apiVersion: datasciencecluster.opendatahub.io/v1
 kind: DataScienceCluster
 metadata:
