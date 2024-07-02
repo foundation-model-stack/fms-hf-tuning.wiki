@@ -111,7 +111,7 @@ spec:
     codeflare:
       managementState: Removed
     dashboard:
-      managementState: Manaaged
+      managementState: Managed
     datasciencepipelines:
       managementState: Removed
     kserve:
