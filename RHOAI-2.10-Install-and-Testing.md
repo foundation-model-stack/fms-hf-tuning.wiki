@@ -59,6 +59,16 @@ spec:
   sourceNamespace: openshift-marketplace
   startingCSV: servicemeshoperator.v2.5.2
 EOF
+```
+and make sure it works:
+```
+oc get pods -n openshift-operators
+```
+and it should look something like this:
+```
+NAME                              READY   STATUS    RESTARTS   AGE
+istio-operator-6c99f6bf7b-rrh2j   1/1     Running   0          13m
+```
 1.4 Create a subscription
 ```
 cat << EOF | oc apply -f -
@@ -101,9 +111,19 @@ spec:
     managementState: Managed
 EOF
 ```
+and then watch the dsci until it's complete:
+```
+watch oc get dsci
+```
+and it'll finish up like this:
+```
+NAME           AGE   PHASE   CREATED AT
+default-dsci   16m   Ready   2024-07-02T19:56:18Z
+```
+
 ## 3. Install the Red Hat OpenShift AI components via DSC
 ```
-cat << EOF | oc apply -f -
+cat << EOF | oc update -f -
 apiVersion: datasciencecluster.opendatahub.io/v1
 kind: DataScienceCluster
 metadata:
