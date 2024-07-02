@@ -41,7 +41,25 @@ metadata:
   namespace: redhat-ods-operator
 EOF
 ```
-1.3 Create a subscription
+1.3 Install Servicemesh operator
+```
+cat << EOF | oc apply -f -
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  labels:
+    operators.coreos.com/servicemeshoperator.openshift-operators: ""
+  name: servicemeshoperator
+  namespace: openshift-operators
+spec:
+  channel: stable
+  installPlanApproval: Automatic
+  name: servicemeshoperator
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+  startingCSV: servicemeshoperator.v2.5.2
+EOF
+1.4 Create a subscription
 ```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1alpha1
