@@ -4,7 +4,7 @@ https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/2.10/
 Table of Contents
 * [0. Prerequisites](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#0-prerequisites)
 * [1. Install the Red Hat OpenShift AI Operator](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#1-install-the-red-hat-openshift-ai-operator)
-* [2. Install DSCI](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#2-install-dsci)
+* [2. Monitor DSCI](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#2-monitor-dsci)
 * [3. Install the Red Hat OpenShift AI components via DSC](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#3-install-the-red-hat-openshift-ai-components-via-dsc)
 * [4. Check that everything is running](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#4-check-that-everything-is-running)
 * [5. Configure your Kueue minimum requirements:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.10-Install-and-Testing#5-configure-your-kueue-minimum-requirements)
@@ -88,30 +88,8 @@ And watch that it starts:
 ```
 watch oc get pods -n redhat-ods-operator
 ```
-## 2. Install DSCI
-```
-cat << EOF | oc apply -f -
-kind: DSCInitialization
-apiVersion: dscinitialization.opendatahub.io/v1
-metadata:
-  name: default-dsci
-spec:
- applicationsNamespace: redhat-ods-applications
- monitoring:
-   managementState: Managed
-   namespace: redhat-ods-monitoring
- serviceMesh:
-   controlPlane:
-     metricsCollection: Istio
-     name: data-science-smcp
-     namespace: istio-system
-   managementState: Managed
-  trustedCABundle:
-    customCABundle: ""
-    managementState: Managed
-EOF
-```
-and then watch the dsci until it's complete:
+## 2. Monitor DSCI
+Watch the dsci until it's complete:
 ```
 watch oc get dsci
 ```
