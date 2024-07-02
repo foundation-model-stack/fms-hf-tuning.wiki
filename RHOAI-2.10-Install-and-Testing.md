@@ -7,6 +7,9 @@ Table of Contents
 * [2. Install DSCI]()
 * [3. Install the Red Hat OpenShift AI components via DSC]()
 * [4. Check that everything is running]()
+* [5. Configure your Kueue minimum requirements:]()
+* [6. Testing]()
+* [7. Cleanup]()
 
 ## 0. Prerequisites
 0.1 OpenShift Cluster up and running. (I've been using OpenShift 4.14.17)
@@ -287,5 +290,70 @@ pytorchjob.kubeflow.org/ted-kfto-sft   Succeeded   58m
 NAME                        READY   STATUS	RESTARTS   AGE
 pod/ted-kfto-sft-master-0   0/1     Completed   0          58m
 ```
-
+## 7. Cleanup
+7.1 Cleanup of your pytorchjob and cm:
+```
+oc delete pytorchjob ted-kfto-sft  -n default
+oc delete cm my-config -n default
+```
+7.2 Cleanup of your Kueue resouces, if you want that:
+```
+cat <<EOF | kubectl delete -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "cpu-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cq-small"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory"]
+    flavors:
+    - name: "cpu-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 5
+      - name: "memory"
+        nominalQuota: 20Gi
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: lq-trainer
+  namespace: default
+spec:
+  clusterQueue: cq-small
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p1
+value: 30000
+description: "high priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p2
+value: 10000
+description: "low priority"
+EOF
+```
+7.3 Cleanup of dsc items (if you want that)
+```
+oc delete dsc default-dsc
+```
+7.4 Cleanup of DSCI (if you want that)
+```
+oc delete dsci default-dsci
+```
+7.5 Cleanup of the Operators (if you want that)
+```
+oc delete sub authorino-operator opendatahub-operator servicemeshoperator -n openshift-operators
+oc delete csv authorino-operator.v0.11.1  opendatahub-operator.v2.14.0 servicemeshoperator.v2.5.2 
+```
 
