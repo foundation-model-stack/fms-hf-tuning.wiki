@@ -10,7 +10,6 @@
 * [Make an artificatory release image](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-7-make-an-artificatory-release-image)
 * [Verifying the new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-8-verifying-the-new-real-release)
 * [Let people know on the slack channel that the release is ready](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-9-let-people-know-on-the-slack-channel-that-the-release-is-ready--for-example)
-* [Manual testing using GPUs on DevStg](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-10-manual-testing-using-gpus-on-devstg)
 
 # Goals
 
@@ -195,8 +194,5 @@ fms-hf-tuning            v0.2.0
 0.1.0: https://ibm-research.slack.com/archives/C0698T0FW3S/p1716242505819769
 and
 0.2.0 https://ibm-research.slack.com/archives/C0698T0FW3S/p1717112087215109
-
-# Step 10. Manual testing using GPUs on DevStg
-WIKI is removed...
 
 
