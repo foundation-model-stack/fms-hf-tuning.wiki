@@ -75,7 +75,7 @@ fms-hf-tuning            v0.2.0rc.1
 
 # 3.3 Test the release Candidate!
 Stop Here and do the testing of the release candidate, which means making a rc-1 sft-trainer image and testing it.
-
+See the PR https://github.ibm.com/ai-foundation/fmaas-tuning-docs/pull/33 for Testing instructions
 # Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go:
 
 ## 4.1 Merge the release candidate into the release branch.  I did this on my laptop with the following steps:
