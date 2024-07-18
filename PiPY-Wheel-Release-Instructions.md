@@ -70,7 +70,7 @@ pip install fms-hf-tuning==v0.2.0-rc.1
 and it should return the right version
 ```
 pip list |grep fms
-fms-hf-tuning            v0.2.0-rc.1
+fms-hf-tuning            v0.2.0rc.1
 ```
 # Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go:
 
