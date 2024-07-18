@@ -61,13 +61,14 @@ git clone --branch v0.2.0-rc.1 https://github.com/foundation-model-stack/fms-hf-
 ```
 
 3.2.  See if you can install the new pypi file:
+Note: If you previously had fms-hf-tuning installed, you'll need to uninstall it: `pip uninstall -y fms-hf-tuning`
 ```
 python -m venv .env
 source .env/bin/activate
 pip install --upgrade pip
-pip install fms-hf-tuning==v0.2.0-rc.1
+pip install --pre fms-hf-tuning
 ```
-and it should return the right version
+and it should return the right version. For example:
 ```
 pip list |grep fms
 fms-hf-tuning            v0.2.0rc.1
