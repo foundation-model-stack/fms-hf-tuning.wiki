@@ -31,7 +31,7 @@ Release branch that is stable and tested that RH pulls from
 0.2 Need to know what the next release will be... can check https://pypi.org/project/fms-hf-tuning/#history
 
 ## Step 1.  Create a pre-release candidate from main
-1.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
+1.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Draft a new release"
 
 1.2 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0-rc.1` and press "create tag on publish"
 
