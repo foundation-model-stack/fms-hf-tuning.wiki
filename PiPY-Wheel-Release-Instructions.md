@@ -71,7 +71,7 @@ pip install --pre fms-hf-tuning
 and it should return the right version. For example:
 ```
 pip list |grep fms
-fms-hf-tuning            v0.2.0rc.1
+fms-hf-tuning            0.2.0rc1
 ```
 
 # 3.3 Test the release Candidate!
