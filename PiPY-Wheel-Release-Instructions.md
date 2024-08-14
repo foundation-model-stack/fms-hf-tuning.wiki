@@ -84,16 +84,17 @@ See the PR https://github.ibm.com/ai-foundation/fmaas-tuning-docs/pull/33 for Te
 mkdir RELEASE ; cd RELEASE
 git clone https://github.com/foundation-model-stack/fms-hf-tuning.git -b release
 cd fms-hf-tuning
+git checkout -b v0.2.0-rc1
 git branch
 git remote -v
 git fetch --tags origin
 git tag -l
 git merge <tag_name>  for example:
 git merge v0.2.0-rc.1
-git checkout -b v0.2.0-rc1
 git push --set-upstream origin v0.2.0-rc1
 ```
 Since release is a protected branch, make a pull request from your newly created branch into the release branch. Then squash and merge, you do not have to wait for approval.
+When you open your PR, a name example would be: `release: merge set of changes for v0.2.0`<br>
 NOTE, in the unlikely event you have merge conflicts, this merge command would override any release changes with what you had tested from main:
 ```
 git merge -X theirs <tag_name>   for example:
