@@ -89,8 +89,8 @@ git branch
 git remote -v
 git fetch --tags origin
 git tag -l
-git merge <tag_name>  for example:
-git merge v0.2.0-rc.1
+git merge <tag_name> --signoff for example:
+git merge v0.2.0-rc.1 --signoff
 git push --set-upstream origin v0.2.0-rc1
 ```
 Since release is a protected branch, make a pull request from your newly created branch into the release branch. Then squash and merge, you do not have to wait for approval.
