@@ -90,15 +90,17 @@ git fetch --tags origin
 git tag -l
 git merge <tag_name>  for example:
 git merge v0.2.0-rc.1
-git push
+git checkout -b v0.2.0-rc1
+git push --set-upstream origin v0.2.0-rc1
 ```
+Since release is a protected branch, make a pull request from your newly created branch into the release branch. Then squash and merge, you do not have to wait for approval.
 NOTE, in the unlikely event you have merge conflicts, this merge command would override any release changes with what you had tested from main:
 ```
 git merge -X theirs <tag_name>   for example:
 git merge -X theirs v0.2.0-rc.1
 ```
 ## Step 5. Create a new real release:
-5.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Create a new release"
+5.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Draft a new release"
 
 5.2  Click on "Choose a tag" and type in the new tag name.  For example, `v0.2.0` and press "create tag on publish"
 
