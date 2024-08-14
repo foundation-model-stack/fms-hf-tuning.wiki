@@ -147,7 +147,9 @@ git push --set-upstream origin release-v0.2.0
 Make sure to merge into ai-foundations
 
 for example:
-ai-foundations/sft-trainer-image: main <- ai-foundations/sft-trainer-image: release-v0.2.0
+
+**ai-foundations/sft-trainer-image: main <- ai-foundations/sft-trainer-image: release-v0.2.0**
+
 https://github.ibm.com/ai-foundation/sft-trainer-image/compare/main...ai-foundation:sft-trainer-image:release-v0.2.0?expand=1
 
 Results in: https://github.ibm.com/ai-foundation/sft-trainer-image/pull/14
