@@ -79,7 +79,7 @@ metadata:
   namespace: redhat-ods-operator 
 spec:
   name: rhods-operator
-  channel: stable 
+  channel: alpha 
   source: redhat-operators
   sourceNamespace: openshift-marketplace
 EOF
