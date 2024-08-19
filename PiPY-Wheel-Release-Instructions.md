@@ -202,7 +202,7 @@ pip install fms-hf-tuning
 and it should return the right version
 ```
 pip list |grep fms
-fms-hf-tuning            v0.2.0
+fms-hf-tuning            0.2.0
 ```
 
 ## Step 9. Let people know on the slack channel that the release is ready.  For example:
