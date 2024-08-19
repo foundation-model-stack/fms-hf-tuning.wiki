@@ -93,7 +93,7 @@ git merge <tag_name> --signoff for example:
 git merge v0.2.0-rc.1 --signoff
 git push --set-upstream origin v0.2.0-rc1
 ```
-Since release is a protected branch, make a pull request from your newly created branch into the release branch.<br>
+Since release is a protected branch, make a pull request from your newly created branch into the release branch. Make sure someone approves your PR before you merge.<br>
 When you open your PR, a name example would be: `release: merge set of changes for v0.2.0`<br>
 **NOTE: For release branch, do a regular merge commit, do not do a squash and merge into the release branch.** 
 
