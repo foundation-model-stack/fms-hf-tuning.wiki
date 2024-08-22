@@ -1,5 +1,5 @@
 Refer to the Red Hat docs here for more detail:
-https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/2.10/html-single/installing_and_uninstalling_openshift_ai_self-managed/index
+https://docs.redhat.com/en/documentation/red_hat_openshift_ai_self-managed/2.11/html-single/installing_and_uninstalling_openshift_ai_self-managed/index
 
 Table of Contents
 * [0. Prerequisites](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/RHOAI-2.11-Install-and-Testing#0-prerequisites)
