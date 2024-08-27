@@ -190,7 +190,7 @@ metadata:
 spec:
   namespaceSelector: {} # match all.
   resourceGroups:
-  - coveredResources: ["cpu", "memory"]
+  - coveredResources: ["cpu", "memory", "nvidia.com/gpu"]
     flavors:
     - name: "cpu-flavor"
       resources:
@@ -198,6 +198,8 @@ spec:
         nominalQuota: 5
       - name: "memory"
         nominalQuota: 20Gi
+      - name: "nvidia.com/gpu"
+        nominalQuota: 1
 ---
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
