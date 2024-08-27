@@ -199,7 +199,7 @@ spec:
       - name: "memory"
         nominalQuota: 20Gi
       - name: "nvidia.com/gpu"
-        nominalQuota: 1
+        nominalQuota: 5
 ---
 apiVersion: kueue.x-k8s.io/v1beta1
 kind: LocalQueue
