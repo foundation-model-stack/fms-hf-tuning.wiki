@@ -230,6 +230,16 @@ Note: Here's an alternative Kueue requirements file with GPU that you could use 
 ```
 cat <<EOF | kubectl apply -f -
 apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "cpu-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ResourceFlavor
+metadata:
+  name: "cpu-flavor"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
 kind: ClusterQueue
 metadata:
   name: "cq-small"
