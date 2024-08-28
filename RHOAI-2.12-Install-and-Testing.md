@@ -20,6 +20,7 @@ Table of Contents
 ```
 oc login --token=sha256~OgYOYAA0ONu.... --server=https://api.jim414.cp.fyre.ibm.com:6443
 ```
+0.4 Also need GPU prereqs from here:  https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/index.html
 
 ## 1. Install the Red Hat OpenShift AI Operator 
 1.1 Create a namespace:
