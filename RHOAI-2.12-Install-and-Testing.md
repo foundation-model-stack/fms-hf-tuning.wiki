@@ -225,6 +225,41 @@ value: 10000
 description: "low priority"
 EOF
 ```
+
+Note: Here's an alternative Kueue requirements file with GPU that you could use as a guide...
+```
+cat <<EOF | kubectl apply -f -
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: ClusterQueue
+metadata:
+  name: "cq-small"
+spec:
+  namespaceSelector: {} # match all.
+  resourceGroups:
+  - coveredResources: ["cpu", "memory", "pods", "nvidia.com/gpu"]
+    flavors:
+    - name: "non-gpu-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 10
+      - name: "memory"
+        nominalQuota: 50Gi
+      - name: "pods"
+        nominalQuota: 10
+      - name: "nvidia.com/gpu"
+        nominalQuota: 0
+    - name: "gpu-flavor"
+      resources:
+      - name: "cpu"
+        nominalQuota: 10
+      - name: "memory"
+        nominalQuota: 50Gi
+      - name: "pods"
+        nominalQuota: 10
+      - name: "nvidia.com/gpu"
+        nominalQuota: 2
+EOF
+``` 
 ## 6. Testing
 6.1 I've been using Ted's script, changing the image tag depending on the fms-hf-tuning image that we want to use.
 ```
