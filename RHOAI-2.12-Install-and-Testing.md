@@ -258,6 +258,28 @@ spec:
         nominalQuota: 10
       - name: "nvidia.com/gpu"
         nominalQuota: 2
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: LocalQueue
+metadata:
+  name: lq-trainer
+  namespace: default
+spec:
+  clusterQueue: cq-small
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p1
+value: 30000
+description: "high priority"
+---
+apiVersion: kueue.x-k8s.io/v1beta1
+kind: WorkloadPriorityClass
+metadata:
+  name: p2
+value: 10000
+description: "low priority"
 EOF
 ``` 
 ## 6. Testing
