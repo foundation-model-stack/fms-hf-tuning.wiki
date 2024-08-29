@@ -407,50 +407,10 @@ oc delete cm my-config -n default
 ```
 7.2 Cleanup of your Kueue resouces, if you want that:
 ```
-cat <<EOF | kubectl delete -f -
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: ResourceFlavor
-metadata:
-  name: "cpu-flavor"
----
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: ClusterQueue
-metadata:
-  name: "cq-small"
-spec:
-  namespaceSelector: {} # match all.
-  resourceGroups:
-  - coveredResources: ["cpu", "memory"]
-    flavors:
-    - name: "cpu-flavor"
-      resources:
-      - name: "cpu"
-        nominalQuota: 5
-      - name: "memory"
-        nominalQuota: 20Gi
----
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: LocalQueue
-metadata:
-  name: lq-trainer
-  namespace: default
-spec:
-  clusterQueue: cq-small
----
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: WorkloadPriorityClass
-metadata:
-  name: p1
-value: 30000
-description: "high priority"
----
-apiVersion: kueue.x-k8s.io/v1beta1
-kind: WorkloadPriorityClass
-metadata:
-  name: p2
-value: 10000
-description: "low priority"
-EOF
+oc delete flavor gpu-flavor non-gpu-flavor cpu-flavor
+oc delete cq cq-small
+oc delete lq lq-trainer
+oc delete WorkloadPriorityClass p1 p2
 ```
 7.3 Cleanup of dsc items (if you want that)
 ```
