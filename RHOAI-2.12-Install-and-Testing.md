@@ -45,7 +45,7 @@ EOF
 ```
 1.3 Install Servicemesh operator
 
-## Note, if you are installing in production, you probably want `installPlanApproval: Manual` so that you're not surprised with operator updates until you've had chance to verify them on a dev/stage server frist.
+### Note, if you are installing in production, you probably want `installPlanApproval: Manual` so that you're not surprised with operator updates until you've had chance to verify them on a dev/stage server frist.
 ```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1alpha1
