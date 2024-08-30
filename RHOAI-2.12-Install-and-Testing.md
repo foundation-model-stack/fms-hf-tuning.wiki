@@ -20,6 +20,7 @@ Table of Contents
 ```
 oc login --token=sha256~OgYOYAA0ONu.... --server=https://api.jim414.cp.fyre.ibm.com:6443
 ```
+## Note: If you have a GPU cluster:
 0.4 Also need GPU prereqs from here:  https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/index.html
 
 ## 1. Install the Red Hat OpenShift AI Operator 
@@ -43,6 +44,8 @@ metadata:
 EOF
 ```
 1.3 Install Servicemesh operator
+
+## Note, if you are installing in production, you probably want `installPlanApproval: Manual` so that you're not surprised with operator updates until you've had chance to verify them on a dev/stage server frist.
 ```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1alpha1
