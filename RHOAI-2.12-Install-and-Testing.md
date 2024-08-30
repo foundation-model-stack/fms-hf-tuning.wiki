@@ -73,7 +73,7 @@ and it should look something like this:
 NAME                              READY   STATUS    RESTARTS   AGE
 istio-operator-6c99f6bf7b-rrh2j   1/1     Running   0          13m
 ```
-1.4 Create a subscription
+1.4 Create a subscription (Recommend changing installPlanApproval to Manual in production)
 ```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1alpha1
