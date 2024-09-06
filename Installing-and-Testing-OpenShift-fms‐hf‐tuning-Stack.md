@@ -10,6 +10,11 @@
 
 * [Cleanup](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/Installing-and-Testing-OpenShift-fms%E2%80%90hf%E2%80%90tuning-Stack#cleanup)
 
+Note, the steps below were written by jbusche@us.ibm.com based on his knowledge while working on the project.  Since then, I see the official instructions begin here: https://opendatahub.io/docs/installing-open-data-hub/#installing-odh-v2_installv2
+
+with customization for kueue and running a tuning job here:
+https://opendatahub.io/docs/working-with-distributed-workloads/
+
 # Installing and Testing OpenShift fms-hf-tuning Stack
 
 ## 0. Prerequisites
