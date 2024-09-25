@@ -121,6 +121,7 @@ spec:
       managementState: Removed
     kserve:
       managementState: Managed
+      defaultDeploymentMode: RawDeployment
       serving:
         ingressGateway:
           certificate:
