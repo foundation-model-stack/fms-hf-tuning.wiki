@@ -80,7 +80,7 @@ See https://github.ibm.com/ai-foundation/fmaas-tuning-docs/wiki/SFT%E2%80%90Trai
 
 For quality testing, follow along with and update [Release Quality Records](https://github.ibm.com/ai-foundation/fmaas-tuning-docs/wiki/Release-Quality-Records).
 
-To run quality tests, run .yaml files in [/fmaas-tuning-docs/test/release-quality-test](https://github.ibm.com/ai-foundation/fmaas-tuning-docs/pull/42/files) (currently in PR state).
+To run quality tests manually, run .yaml files in [/fmaas-tuning-docs/test/release-quality-test](https://github.ibm.com/ai-foundation/fmaas-tuning-docs/tree/main/test/release-quality-test).
 
 # Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go:
 
