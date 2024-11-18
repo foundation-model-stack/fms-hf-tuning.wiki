@@ -84,7 +84,8 @@ For quality testing, follow along with and update [Release Quality Records](http
 
 # Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go:
 
-## 4.1 Merge the release candidate into the release branch.  I did this on my laptop with the following steps:
+## 4.1 Merge the release candidate into the release branch
+Can be done in terminal with the following steps:
 ```
 mkdir RELEASE ; cd RELEASE
 git clone https://github.com/foundation-model-stack/fms-hf-tuning.git -b release
