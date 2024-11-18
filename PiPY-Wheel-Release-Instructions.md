@@ -76,7 +76,7 @@ fms-hf-tuning            0.2.0rc1
 
 # 3.3 Test the release Candidate!
 Stop here and do the testing of the release candidate, which means making a rc-1 sft-trainer image and testing it.
-See https://github.ibm.com/ai-foundation/fmaas-tuning-docs/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process for Testing instructions.
+See [Testing Instructions](https://github.ibm.com/ai-foundation/fmaas-tuning-docs/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process)
 
 If no changes have been made since the latest [weekly integration test](https://v3.travis.ibm.com/github/ai-foundation/fmaas-tuning-docs/branches) AND no additional models need to be tested for this release, you only need to ensure that tuning works on the release candidate image and can use the results from the integration test for our quality records.
 
