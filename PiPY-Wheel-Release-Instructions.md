@@ -44,6 +44,7 @@ Don't Click on "Set as the latest release"
 Click on "Set as pre-release" button.
 ```
 1.4 Click on Publish release.
+
 1.5 Draft release notes for both final release and for Slack channel announcement ([example](https://ibm-research.slack.com/archives/C0698T0FW3S/p1716242505819769)) to review at next internal Scrum meeting.
 
 ## Step 2. Check the github actions to make sure it runs to completion
