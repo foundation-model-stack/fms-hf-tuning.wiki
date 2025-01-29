@@ -354,6 +354,7 @@ spec:
     Master:
       replicas: 1
       restartPolicy: OnFailure # Do not restart the pod on failure. If you do set it to OnFailure, be sure to also set backoffLimit
+      backoffLimit: 3
       template:
         spec:
           containers:
