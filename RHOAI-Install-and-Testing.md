@@ -368,9 +368,9 @@ spec:
               command:
                 - "python"
                 - "/app/accelerate_launch.py"
-                - name: SET_NUM_PROCESSES_TO_NUM_GPUS
-                  value: "false"
               env:
+              - name: SET_NUM_PROCESSES_TO_NUM_GPUS
+                value: "false"
               - name: SFT_TRAINER_CONFIG_JSON_PATH
                 value: /etc/config/config.json
               volumeMounts:
