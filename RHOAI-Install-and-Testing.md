@@ -306,7 +306,7 @@ data:
     {
       "accelerate_launch_args": {
         "num_machines": 1,
-        "num_processes": 2
+        "num_processes": 1
       },
       "model_name_or_path": "bigscience/bloom-560m",
       "training_data_path": "/etc/config/twitter_complaints_small.json",
@@ -368,9 +368,11 @@ spec:
               command:
                 - "python"
                 - "/app/accelerate_launch.py"
+                - name: SET_NUM_PROCESSES_TO_NUM_GPUS
+                  value: "false"
               env:
-                - name: SFT_TRAINER_CONFIG_JSON_PATH
-                  value: /etc/config/config.json
+              - name: SFT_TRAINER_CONFIG_JSON_PATH
+                value: /etc/config/config.json
               volumeMounts:
               - name: config-volume
                 mountPath: /etc/config
