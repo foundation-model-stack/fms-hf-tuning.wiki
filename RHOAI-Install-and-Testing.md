@@ -353,7 +353,7 @@ spec:
   pytorchReplicaSpecs:
     Master:
       replicas: 1
-      restartPolicy: Never # Do not restart the pod on failure. If you do set it to OnFailure, be sure to also set backoffLimit
+      restartPolicy: OnFailure # Do not restart the pod on failure. If you do set it to OnFailure, be sure to also set backoffLimit
       template:
         spec:
           containers:
