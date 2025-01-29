@@ -66,7 +66,7 @@ EOF
 ```
 and make sure it works:
 ```
-watch oc get pods -n openshift-operators
+watch oc get pods,csv -n openshift-operators
 ```
 and it should look something like this:
 ```
@@ -91,7 +91,7 @@ EOF
 ```
 And watch that it starts:
 ```
-watch oc get pods -n redhat-ods-operator
+watch oc get pods,csv -n redhat-ods-operator
 ```
 ## 2. Monitor DSCI
 Watch the dsci until it's complete:
