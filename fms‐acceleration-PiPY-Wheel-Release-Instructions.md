@@ -12,4 +12,4 @@ Since fms-acceleration is a [mono-repo](https://monorepo.tools/), the build proc
 https://pypi.org/project/fms-acceleration/#history
 ![image](https://github.com/user-attachments/assets/54a4f08f-e850-4203-8478-8b5bd0c8ab63)
 
-5. create a single “bump versions” commit in `main` by amending the tag commit, adding back `.dev` tag
+5. In your working release branch, after the new versions have been updated on pypi, add the `.dev` tags back in then use `git commit --amend` to amend your previous commit with the `.dev` tags. Then checkout the `main` branch and do `git cherry-pick <hash of amended commit>` to pull the commit to `main`, then push. This should create a single “bump versions” commit in `main` by amending the tag commit, adding back `.dev` tag
