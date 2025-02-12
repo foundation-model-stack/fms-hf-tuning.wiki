@@ -9,5 +9,7 @@ Since fms-acceleration is a [mono-repo](https://monorepo.tools/), the build proc
 ![image](https://media.github.ibm.com/user/433427/files/94184240-cff7-4294-99b6-d7dfe71e5d19?token=AAA5XRAMZT6VK5SS2B5JNWLHVTXQU)
 
 4. Publish release: Upon publishing the Github release, this will trigger the pypi push of the plugins. Any plugin where the `pyproject.toml` has changed due to the new version bump will be published.
+https://pypi.org/project/fms-acceleration/#history
+![image](https://github.com/user-attachments/assets/54a4f08f-e850-4203-8478-8b5bd0c8ab63)
 
 5. create a single “bump versions” commit in `main` by amending the tag commit, adding back `.dev` tag
