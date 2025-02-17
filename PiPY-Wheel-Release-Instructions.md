@@ -77,7 +77,7 @@ fms-hf-tuning            0.2.0rc1
 ```
 
 # 3.3 Test the release Candidate! 
-#### [URL](https://ibm-my.sharepoint.com/:v:/r/personal/praveen_j_in_ibm_com/Documents/Recordings/Tuning%20Platform%20Weekly-20250213_143604-Meeting%20Recording.mp4?csf=1&web=1&e=92jPpt&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) for info on creating SFTTrainer Image and Running e2e Automated testing: Get access from Praveen Jayachandran.
+#### [Recorded session](https://ibm-my.sharepoint.com/:v:/r/personal/praveen_j_in_ibm_com/Documents/Recordings/Tuning%20Platform%20Weekly-20250213_143604-Meeting%20Recording.mp4?csf=1&web=1&e=92jPpt&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) on creating SFT-Trainer-Image and Running e2e Automated testing in Travis CI (For access contact Praveen Jayachandran)
 
 Stop here and do the testing of the release candidate, which means making a rc-1 sft-trainer image and testing it.
 See [Testing Instructions](https://github.ibm.com/ai-foundation/fmaas-tuning-docs/wiki/SFT%E2%80%90Trainer%E2%80%90Image-Test-process)
