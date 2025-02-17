@@ -56,7 +56,7 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here once complete: https://pypi.org/project/fms-hf-tuning/#history
 
-## Step 3. Initial verifying of the release:
+## Step 3. Initial verifying of the release: ([Video Guide](https://ibm.box.com/s/0b4nuixtcx6ddhd7h8f57u0z8u724mmf))
 3.1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
@@ -80,7 +80,7 @@ pip list |grep fms
 fms-hf-tuning            0.2.0rc1
 ```
 
-# 3.3 Test the release Candidate! ([Video Guide](https://ibm.box.com/s/0b4nuixtcx6ddhd7h8f57u0z8u724mmf))
+# 3.3 Test the release Candidate! ([Video Guide](https://ibm.box.com/s/7g6clhcq1904lgtpyofhd1gj045kp71l))
 #### [Recorded session](https://ibm-my.sharepoint.com/:v:/r/personal/praveen_j_in_ibm_com/Documents/Recordings/Tuning%20Platform%20Weekly-20250213_143604-Meeting%20Recording.mp4?csf=1&web=1&e=92jPpt&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) on creating SFT-Trainer-Image and Running e2e Automated testing in Travis CI (For access contact Praveen Jayachandran)
 
 Stop here and do the testing of the release candidate, which means making a rc-1 sft-trainer image and testing it.
