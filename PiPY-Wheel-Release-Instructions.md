@@ -21,7 +21,11 @@ Ability to test changes before push to main and before release
 Then we create a release without the `rc#` convention.
 
 Release branch that is stable and tested that RH pulls from
-- ensure that this is using the release wheel with semver tag --> all using same commit
+- ensure that this is using the release wheel with server tag --> all using same commit
+
+### NOTE: Video guide for each steps involved in the release is given and the URL is attached beside each step.
+ 
+
 
 # Creating a new wheel pre-release:
 
@@ -30,7 +34,7 @@ Release branch that is stable and tested that RH pulls from
 
 0.2 Need to know what the next release will be... can check https://pypi.org/project/fms-hf-tuning/#history
 
-## Step 1.  Create a pre-release candidate from main
+## Step 1.  Create a pre-release candidate from main ([Video Guide](https://ibm.box.com/s/p0youw16j149mgshazi8a8vmvjmvomxf))
 1.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Draft a new release"
 
 1.2 Click on "Choose a tag" and type in the new tag name.  For example, `v0.1.0-rc.1` and press "create tag on publish"
@@ -47,7 +51,7 @@ Click on "Set as pre-release" button.
 
 1.5 Draft release notes for both final release and for Slack channel announcement ([example](https://ibm-research.slack.com/archives/C0698T0FW3S/p1716242505819769)) to review at next internal Scrum meeting.
 
-## Step 2. Check the github actions to make sure it runs to completion
+## Step 2. Check the github actions to make sure it runs to completion ([Video Guide](https://ibm.box.com/s/1jl4zgsr1prjljtqygsq3uxwqooxi1le))
 https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here once complete: https://pypi.org/project/fms-hf-tuning/#history
@@ -76,7 +80,7 @@ pip list |grep fms
 fms-hf-tuning            0.2.0rc1
 ```
 
-# 3.3 Test the release Candidate! 
+# 3.3 Test the release Candidate! ([Video Guide](https://ibm.box.com/s/0b4nuixtcx6ddhd7h8f57u0z8u724mmf))
 #### [Recorded session](https://ibm-my.sharepoint.com/:v:/r/personal/praveen_j_in_ibm_com/Documents/Recordings/Tuning%20Platform%20Weekly-20250213_143604-Meeting%20Recording.mp4?csf=1&web=1&e=92jPpt&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) on creating SFT-Trainer-Image and Running e2e Automated testing in Travis CI (For access contact Praveen Jayachandran)
 
 Stop here and do the testing of the release candidate, which means making a rc-1 sft-trainer image and testing it.
