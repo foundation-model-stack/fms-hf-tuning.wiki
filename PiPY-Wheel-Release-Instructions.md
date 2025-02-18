@@ -2,9 +2,9 @@
 * [Goals](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#goals)
 * [Creating a new wheel pre-release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#creating-a-new-wheel-pre-release)
 * [Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-2-check-the-github-actions-to-make-sure-it-runs-to-completion-video-guide)
-* [Initial verifying of the release:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-initial-verifying-of-the-release)
+* [Initial verifying of the release:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-initial-verifying-of-the-release-video-guide)
 * [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-4-create-the-ready-for-red-hat-release-when-the-ibm-release-candidate-testing-is-complete-and-were-ready-to-go)
-* [Merge the release candidate into the release branch](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#41-merge-the-release-candidate-into-the-release-branch--i-did-this-on-my-laptop-with-the-following-steps)
+* [Merge the release candidate into the release branch](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#41-merge-the-release-candidate-into-the-release-branch--i-did-this-on-my-laptop-with-the-following-steps-video-guide)
 * [Create a new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-create-a-new-real-release)
 * [Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-check-the-github-actions-to-make-sure-it-runs-to-completion)
 * [Make an artificatory release image](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-7-make-an-artificatory-release-image)
@@ -80,7 +80,7 @@ pip list |grep fms
 fms-hf-tuning            0.2.0rc1
 ```
 
-# 3.3 Test the release Candidate! ([Video Guide](https://ibm.box.com/s/7g6clhcq1904lgtpyofhd1gj045kp71l))
+## 3.3 Test the release Candidate! ([Video Guide](https://ibm.box.com/s/7g6clhcq1904lgtpyofhd1gj045kp71l))
 #### [Recorded session](https://ibm-my.sharepoint.com/:v:/r/personal/praveen_j_in_ibm_com/Documents/Recordings/Tuning%20Platform%20Weekly-20250213_143604-Meeting%20Recording.mp4?csf=1&web=1&e=92jPpt&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) on creating SFT-Trainer-Image and Running e2e Automated testing in Travis CI (For access contact Praveen Jayachandran)
 
 Stop here and do the testing of the release candidate, which means making a rc-1 sft-trainer image and testing it.
@@ -92,9 +92,9 @@ For quality testing, follow along with and update [Release Quality Records](http
 
 #### NOTE: Proceed to Step 4 only if the results for this version of the release in Release-Quality-Records are similar to, and not significantly different from, the quality and performance results of the previous version. If there is a noticeable decrease in quality or performance, debug the issue using the release candidate before moving to Step 4.
 
-# Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go: ([Video Guide](https://ibm.box.com/s/osooyqv4vpdj0i1ph520nyanv86ikeud))
+# Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go: 
 
-## 4.1 Merge the release candidate into the release branch
+## 4.1 Merge the release candidate into the release branch ([Video Guide](https://ibm.box.com/s/osooyqv4vpdj0i1ph520nyanv86ikeud))
 Can be done in terminal with the following steps:
 ```
 mkdir RELEASE ; cd RELEASE
