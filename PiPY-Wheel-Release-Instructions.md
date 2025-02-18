@@ -140,7 +140,7 @@ It should show up as available as a release on pypi here once complete: https://
 ## Step 7. Make an artificatory release image:
 7.1 Clone or pull the latest copy of sft-trainer-image
 ```
-git clone  https://github.ibm.com/ai-foundation/sft-trainer-image.git
+git clone git@github.ibm.com:ai-foundation/sft-trainer-image.git
 cd sft-trainer-image
 ```
 7.2 make a new branch
@@ -149,7 +149,7 @@ git checkout -b release-v0.2.0
 ```
 7.3 Clone the new tag into the sft-trainer repo: 
 ```
-git clone --branch v0.2.0 https://github.com/foundation-model-stack/fms-hf-tuning.git
+git clone --branch v0.2.0 git@github.com:foundation-model-stack/fms-hf-tuning.git
 ```
 7.4 git add the new folder with the right tag version of fms-hf-tuning
 ```
