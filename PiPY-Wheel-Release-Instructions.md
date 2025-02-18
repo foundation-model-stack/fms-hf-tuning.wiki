@@ -138,7 +138,7 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 It should show up as available as a release on pypi here once complete: https://pypi.org/project/fms-hf-tuning/#history
 
 ## Step 7. Make an artificatory release image:
-7.1 Clone or pull the latest copy of sft-trainer-image
+7.1 Clone or pull the latest copy of [sft-trainer-image](https://github.ibm.com/ai-foundation/sft-trainer-image)
 ```
 git clone git@github.ibm.com:ai-foundation/sft-trainer-image.git
 cd sft-trainer-image
