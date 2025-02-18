@@ -208,7 +208,7 @@ for example:
 git clone --branch v0.2.0 https://github.com/foundation-model-stack/fms-hf-tuning.git
 ```
 
-8.2.  See if you can install the new pypi file:
+8.2.  See if you can install the new pypi file: Note: If you previously had fms-hf-tuning installed, you'll need to uninstall it: `pip uninstall -y fms-hf-tuning`
 ```
 python -m venv .env
 source .env/bin/activate
