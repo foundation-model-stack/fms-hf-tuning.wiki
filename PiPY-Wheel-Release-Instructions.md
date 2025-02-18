@@ -4,7 +4,7 @@
 * [Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-2-check-the-github-actions-to-make-sure-it-runs-to-completion-video-guide)
 * [Initial verifying of the release:](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-3-initial-verifying-of-the-release-video-guide)
 * [Create the Ready for Red Hat release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-4-create-the-ready-for-red-hat-release-when-the-ibm-release-candidate-testing-is-complete-and-were-ready-to-go)
-* [Merge the release candidate into the release branch](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#41-merge-the-release-candidate-into-the-release-branch--i-did-this-on-my-laptop-with-the-following-steps-video-guide)
+* [Merge the release candidate into the release branch](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#41-merge-the-release-candidate-into-the-release-branch-video-guide)
 * [Create a new real release](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-5-create-a-new-real-release)
 * [Check the github actions to make sure it runs to completion](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-6-check-the-github-actions-to-make-sure-it-runs-to-completion)
 * [Make an artificatory release image](https://github.com/foundation-model-stack/fms-hf-tuning/wiki/PiPY-Wheel-Release-Instructions#step-7-make-an-artificatory-release-image)
