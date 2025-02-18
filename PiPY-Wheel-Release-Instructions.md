@@ -92,7 +92,7 @@ For quality testing, follow along with and update [Release Quality Records](http
 
 #### NOTE: Proceed to Step 4 only if the results for this version of the release in Release-Quality-Records are similar to, and not significantly different from, the quality and performance results of the previous version. If there is a noticeable decrease in quality or performance, debug the issue using the release candidate before moving to Step 4.
 
-# Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go:
+# Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go: ([Video Guide](https://ibm.box.com/s/osooyqv4vpdj0i1ph520nyanv86ikeud))
 
 ## 4.1 Merge the release candidate into the release branch
 Can be done in terminal with the following steps:
