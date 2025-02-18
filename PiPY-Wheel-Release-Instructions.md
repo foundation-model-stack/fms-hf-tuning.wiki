@@ -118,7 +118,7 @@ NOTE, in the unlikely event you have merge conflicts, this merge command would o
 git merge -X theirs <tag_name>   for example:
 git merge -X theirs v0.2.0-rc.1
 ```
-## Step 5. Create a new real release:
+## Step 5. Create a new real release: ([Video Guide](https://ibm.box.com/s/nus43bcwa77ulgg9b3926poabt758ayx))
 5.1 Go to https://github.com/foundation-model-stack/fms-hf-tuning and on the lower right under "Releases" Click on "Draft a new release"
 
 5.2  Click on "Choose a tag" and type in the new tag name.  For example, `v0.2.0` and press "create tag on publish"
@@ -137,7 +137,7 @@ https://github.com/foundation-model-stack/fms-hf-tuning/actions
 
 It should show up as available as a release on pypi here once complete: https://pypi.org/project/fms-hf-tuning/#history
 
-## Step 7. Make an artificatory release image:
+## Step 7. Make an artificatory release image: ([Video Guide](https://ibm.box.com/s/wvqj1la8ofw5nbuwpqtqyu705urvw30r))
 7.1 Clone or pull the latest copy of [sft-trainer-image](https://github.ibm.com/ai-foundation/sft-trainer-image)
 ```
 git clone git@github.ibm.com:ai-foundation/sft-trainer-image.git
@@ -198,7 +198,7 @@ which on the public side would be:
 ```
 docker-na-public.artifactory.swg-devops.com/wcp-ai-foundation-team-docker-virtual/sft-trainer:4304af0_ubi9_py311
 ```
-# Step 8. Verifying the new real release:
+# Step 8. Verifying the new real release: ([Video Guide](https://ibm.box.com/s/2v3mgh6fbqewjnckglummkdxlfn4co0f))
 8.1.  See that you can clone the new tag:
 ```
 git clone --branch <tag or release name> https://github.com/foundation-model-stack/fms-hf-tuning.git
