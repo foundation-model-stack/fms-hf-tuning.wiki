@@ -90,6 +90,8 @@ If no changes have been made since the latest [weekly integration test](https://
 
 For quality testing, follow along with and update [Release Quality Records](https://github.ibm.com/ai-foundation/fmaas-tuning-docs/wiki/Release-Quality-Records).
 
+#### NOTE: Proceed to Step 4 only if the results for this version of the release in Release-Quality-Records are similar to, and not significantly different from, the quality and performance results of the previous version. If there is a noticeable decrease in quality or performance, debug the issue using the release candidate before moving to Step 4.
+
 # Step 4. Create the Ready for Red Hat release when the IBM release candidate testing is complete and we're ready to go:
 
 ## 4.1 Merge the release candidate into the release branch
