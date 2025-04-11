@@ -5,8 +5,7 @@ Since fms-acceleration is a [mono-repo](https://monorepo.tools/), the build proc
 2. Create a single “bump versions” commit in a new branch on the main fork called `<new framework version>_bump_versions` (see [example](https://github.com/foundation-model-stack/fms-acceleration/tree/061_bump_version)), and update the versions of the packages that have changed. remove the `.dev` tag and bump versions.
 
 3. Draft Release: indicate what has changed for each package, and indicate if its a minor or patch release. Create a new tag indicating the new version of the `framework`, using your newly created branch in step 2 as the target. See example below:
-
-![image](https://media.github.ibm.com/user/433427/files/94184240-cff7-4294-99b6-d7dfe71e5d19?token=AAA5XRAMZT6VK5SS2B5JNWLHVTXQU)
+![image](https://github.com/user-attachments/assets/ed9440cb-d1a4-4f92-9bfd-bfa91aa711c8)
 
 4. Publish release: Upon publishing the Github release, this will trigger the pypi push of the plugins. Any plugin where the `pyproject.toml` has changed due to the new version bump will be published.
 https://pypi.org/project/fms-acceleration/#history
