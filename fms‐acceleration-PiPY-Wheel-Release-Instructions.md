@@ -2,7 +2,7 @@ Since fms-acceleration is a [mono-repo](https://monorepo.tools/), the build proc
 
 1. Check each package that has changes. Can use the “Generate release notes” feature in Github releases, or a tool like Sourcetree. For each package, decide if it is a minor or patch change based on the changes. If `framework` hasn't changed, the new version should be `vX.Y.Z.n+1`. For example, if the previous version was `v0.6.1`, but the `framework` hasn't been updated, the new version will be `v0.6.1.1`. If `v0.6.1.1` was the last version, the next will be `v0.6.1.2`. If the `framework` has changed, do a patch release as normal.
 
-2. Create a single “bump versions” commit in a new branch on the main fork called `<new framework version>_bump_versions` (see [example](https://github.com/foundation-model-stack/fms-acceleration/tree/061_bump_version)), and update the versions of the packages that have changed. remove the `.dev` tag and bump versions.
+2. Create a single “bump versions” commit in a new branch on the main fork called `<new framework version>_bump_version` (see [example](https://github.com/foundation-model-stack/fms-acceleration/tree/061_bump_version)), and update the versions of the packages that have changed. remove the `.dev` tag and bump versions.
 
 3. Draft Release: indicate what has changed for each package, and indicate if its a minor or patch release. Create a new tag indicating the new version of the `framework`, using your newly created branch in step 2 as the target. See example below:
 ![image](https://github.com/user-attachments/assets/b6468dbe-e053-4aea-8c7e-e4e98ac2e9c9)
