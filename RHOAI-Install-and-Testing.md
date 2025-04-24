@@ -487,6 +487,12 @@ oc delete dsci default-dsci
 ```
 oc delete sub rhods-operator -n redhat-ods-operator
 oc delete csv rhods-operator.2.19.0 -n redhat-ods-operator
+
+oc delete sub serverless-operator -n openshift-serverless
+oc delete csv serverless-operator.v1.35.1 -n openshift-serverless
+
+oc delete sub authorino-operator servicemeshoperator -n openshift-operators
+oc delete csv servicemeshoperator.v2.6.7 authorino-operator.v1.2.1 -n openshift-operators
 ```
 7.6 Cleanup of the operatorgroup
 ```
