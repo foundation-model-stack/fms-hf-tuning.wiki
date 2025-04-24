@@ -231,9 +231,11 @@ watch oc get pods -n redhat-ods-applications
 ```
 Will return:
 ```
-NAME                                          READY   STATUS    RESTARTS   AGE
-kubeflow-training-operator-77b578788c-bbgfk   1/1     Running   0          22h
-kueue-controller-manager-6b44689c95-r6qnq     1/1     Running   0          22h
+NAME                                         READY   STATUS    RESTARTS   AGE
+kserve-controller-manager-566dcf498f-r2nm7   1/1     Running   0          50s
+kubeflow-training-operator-d9f696f7b-b4qzd   1/1     Running   0          52s
+kueue-controller-manager-7cfbc9ff9b-92fsw    1/1     Running   0          52s
+odh-model-controller-b788fbdc6-9z4hr         1/1     Running   0          54s
 ```
 ## 5. Configure your Kueue minimum requirements:
 ```
