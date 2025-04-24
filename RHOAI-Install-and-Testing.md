@@ -61,7 +61,7 @@ spec:
   name: servicemeshoperator
   source: redhat-operators
   sourceNamespace: openshift-marketplace
-  startingCSV: servicemeshoperator.v2.6.4
+  startingCSV: servicemeshoperator.v2.6.5
 EOF
 ```
 and make sure it works:
@@ -73,7 +73,66 @@ and it should look something like this:
 NAME                              READY   STATUS    RESTARTS   AGE
 istio-operator-6c99f6bf7b-rrh2j   1/1     Running   0          13m
 ```
-1.4 Create a subscription (Recommend changing installPlanApproval to Manual in production)
+1.4 Install the serverless operator
+```
+cat <<EOF | kubectl apply -f -
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: openshift-serverless
+---
+apiVersion: operators.coreos.com/v1
+kind: OperatorGroup
+metadata:
+  name: serverless-operators
+  namespace: openshift-serverless
+spec: {}
+---
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  name: serverless-operator
+  namespace: openshift-serverless
+spec:
+  channel: stable 
+  name: serverless-operator 
+  source: redhat-operators 
+  sourceNamespace: openshift-marketplace 
+EOF
+```
+And then check it with:
+```
+watch oc get pods,csv -n openshift-serverless
+```
+1.5 Install at least one other pre-req for OC 2.19.0:
+```
+cat << EOF | oc apply -f -
+apiVersion: operators.coreos.com/v1alpha1
+kind: Subscription
+metadata:
+  creationTimestamp: "2025-04-16T16:24:30Z"
+  generation: 1
+  labels:
+    operators.coreos.com/authorino-operator.openshift-operators: ""
+  name: authorino-operator
+  namespace: openshift-operators
+  resourceVersion: "366895"
+  uid: d23b99b6-4493-45bd-8b74-9ef2a2e1fd9d
+spec:
+  channel: stable
+  installPlanApproval: Automatic
+  name: authorino-operator
+  source: redhat-operators
+  sourceNamespace: openshift-marketplace
+  startingCSV: authorino-operator.v1.2.1
+EOF
+```
+And then check it with:
+```
+watch oc get pods,csv -n openshift-operators
+```
+1.6 Create a subscription (Recommend changing installPlanApproval to Manual in production)
 ```
 cat << EOF | oc apply -f -
 apiVersion: operators.coreos.com/v1alpha1
