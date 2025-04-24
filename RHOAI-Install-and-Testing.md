@@ -486,7 +486,7 @@ oc delete dsci default-dsci
 7.5 Cleanup of the Operators (if you want that)
 ```
 oc delete sub rhods-operator -n redhat-ods-operator
-oc delete csv rhods-operator.2.12.0 -n redhat-ods-operator
+oc delete csv rhods-operator.2.19.0 -n redhat-ods-operator
 ```
 7.6 Cleanup of the operatorgroup
 ```
